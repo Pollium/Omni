@@ -2,13 +2,24 @@ import typia, { tags } from 'typia';
 import { configure } from '@readable/config';
 import { redisFromEnv, serviceConfig } from '@readable/service-config';
 import { optionalEnv, requiredEnv } from '@readable/utils/env';
+import { ConfigError } from '@readable/errors/ConfigError';
 import { InstanceApp } from '@omni/contracts/instance/domain';
 import { fileURLToPath, URL } from 'node:url';
+
+const HTTP_PROTOCOLS = ['http:', 'https:'];
+const WHITESPACE = /\s/;
+
+const isHttpUrl = (url: string): boolean => !WHITESPACE.test(url) && HTTP_PROTOCOLS.includes(URL.parse(url)?.protocol ?? '');
 
 const service = serviceConfig();
 const name = requiredEnv('NAME');
 const webUrl = requiredEnv('WEB_URL');
 const apps = typia.json.assertParse<InstanceApp[] & tags.MinItems<1>>(requiredEnv('APPS'));
+const webhookUrls = (optionalEnv('WEBHOOK_URL') ?? '')
+    .split(',')
+    .map((url) => url.trim())
+    .filter((url) => url !== '');
+if(!webhookUrls.every(isHttpUrl)) throw ConfigError.InvalidEnv('WEBHOOK_URL');
 
 export const config = {
     ...service,
@@ -50,7 +61,7 @@ export const config = {
         from: optionalEnv('MAIL_FROM') ?? `${name} <no-reply@localhost>`
     },
     webhooks: {
-        url: optionalEnv('WEBHOOK_URL') ?? '',
+        urls: webhookUrls,
         membershipUrl: optionalEnv('MEMBERSHIP_HOOK_URL') ?? '',
         attempts: 12,
         backoffMs: 5_000,

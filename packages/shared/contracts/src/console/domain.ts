@@ -109,6 +109,7 @@ export type ConsoleDeliveryState = 'pending' | 'delivered' | 'retrying' | 'faile
 export interface ConsoleDelivery{
     id: string;
     type: WebhookType;
+    url: string;
     state: ConsoleDeliveryState;
     attempts: number;
     error: string | null;
@@ -124,7 +125,7 @@ export interface ConsoleDeliveries{
 
 export interface ConsoleApps{
     apps: InstanceApp[];
-    webhookUrl: string;
+    webhookUrls: string[];
     events: WebhookType[];
     membershipHookUrl: string;
     serviceKey: string;

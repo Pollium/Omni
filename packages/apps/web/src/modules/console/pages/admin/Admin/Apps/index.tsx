@@ -38,7 +38,7 @@ const Apps = () => {
                     </Section>
 
                     <Section title={t`Backend`} note={t`What the product's backend hears from Omni, and the key it asks Omni with.`}>
-                        <Line mark={<Tile icon={Webhook} />} title={t`Webhooks`} detail={data.webhookUrl === '' ? t`Not set` : host(data.webhookUrl)} isMono={data.webhookUrl !== ''}>
+                        <Line mark={<Tile icon={Webhook} />} title={t`Webhooks`} detail={data.webhookUrls.length === 0 ? t`Not set` : data.webhookUrls.map(host).join(', ')} isMono={data.webhookUrls.length > 0}>
                             <Plural value={data.events.length} one='# event' other='# events' />
                         </Line>
                         <Line mark={<Tile icon={Users} />} title={t`Organization seats`} detail={data.membershipHookUrl === '' ? t`Not set: every invitation is accepted` : host(data.membershipHookUrl)} isMono={data.membershipHookUrl !== ''}>
@@ -55,11 +55,12 @@ const Apps = () => {
                             <Figure label={t`Failed`} value={count(data.deliveries.failed)} />
                             <Figure label={t`Events`} value={count(data.events.length)} />
                         </div>
-                        {data.deliveries.recent.length === 0 ? <p className='px-4 py-4 text-[12.5px] text-muted'>{data.webhookUrl === '' ? t`No webhook receiver is set.` : t`Nothing sent yet.`}</p> : null}
+                        {data.deliveries.recent.length === 0 ? <p className='px-4 py-4 text-[12.5px] text-muted'>{data.webhookUrls.length === 0 ? t`No webhook receiver is set.` : t`Nothing sent yet.`}</p> : null}
                         {data.deliveries.recent.map((delivery) => (
-                            <div key={delivery.id} className='flex min-h-10 items-center gap-2.5 border-b border-line px-4 py-2 last:border-b-0'>
+                            <div key={`${delivery.id} ${delivery.url}`} className='flex min-h-10 items-center gap-2.5 border-b border-line px-4 py-2 last:border-b-0'>
                                 <DeliveryState state={delivery.state} />
                                 <span className='font-mono text-[12px]'>{delivery.type}</span>
+                                {data.webhookUrls.length > 1 ? <span className='hidden min-w-0 truncate font-mono text-[11.5px] text-muted sm:inline'>{host(delivery.url)}</span> : null}
                                 {delivery.error === null ? null : <span className='hidden min-w-0 truncate font-mono text-[11.5px] text-faint sm:inline'>{delivery.error}</span>}
                                 <span className='ms-auto shrink-0 text-[12px] text-muted'>
                                     {delivery.state === 'retrying'

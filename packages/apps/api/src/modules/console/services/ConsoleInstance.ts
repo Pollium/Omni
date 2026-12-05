@@ -1,7 +1,8 @@
 import Organization from '@/modules/organizations/models/Organization';
 import DeliveryQueue from '@/modules/webhooks/queues/Delivery';
 import { ConsoleApps, ConsoleDeliveries, ConsoleDelivery, ConsoleDeliveryState, ConsoleSettings } from '@omni/contracts/console/domain';
-import { WebhookDelivery, WebhookType } from '@omni/contracts/webhooks/domain';
+import { WebhookType } from '@omni/contracts/webhooks/domain';
+import { DeliveryJob } from '@/modules/webhooks/contracts/domain/delivery';
 import { configuredProviders } from '@/modules/auth/providers/registry';
 import { defaultOrganizationId } from '@/modules/organizations/services/DefaultOrganization';
 import { config } from '@/shared/config';
@@ -25,7 +26,7 @@ export default class ConsoleInstance{
     async apps(): Promise<ConsoleApps>{
         return {
             apps: [...config.apps],
-            webhookUrl: config.webhooks.url,
+            webhookUrls: config.webhooks.urls,
             events: Object.keys(EVENTS) as WebhookType[],
             membershipHookUrl: config.webhooks.membershipUrl,
             serviceKey: config.serviceKey.slice(-SERVICE_KEY_PREVIEW),
@@ -81,10 +82,11 @@ export default class ConsoleInstance{
         };
     }
 
-    #present(job: Job<WebhookDelivery>, state: ConsoleDeliveryState): ConsoleDelivery{
+    #present(job: Job<DeliveryJob>, state: ConsoleDeliveryState): ConsoleDelivery{
         return {
             id: job.data.id,
             type: job.data.type,
+            url: this.#deliveries.receiver(job.data.url),
             state,
             attempts: job.attemptsMade,
             error: state === 'delivered' || job.failedReason === '' ? null : job.failedReason ?? null,

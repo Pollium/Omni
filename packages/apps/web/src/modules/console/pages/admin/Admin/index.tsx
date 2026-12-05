@@ -123,9 +123,9 @@ const Home = () => {
                                 ))}
                             </div>
                             <Title aside={<Link to='/admin/apps' className='hover:text-foreground'>{t`Apps`}</Link>}>{t`Deliveries to the apps`}</Title>
-                            {apps.data !== undefined && apps.data.webhookUrl === '' ? <p className='px-4 py-4 text-[12.5px] text-muted sm:px-6'>{t`No webhook receiver is set.`}</p> : null}
+                            {apps.data !== undefined && apps.data.webhookUrls.length === 0 ? <p className='px-4 py-4 text-[12.5px] text-muted sm:px-6'>{t`No webhook receiver is set.`}</p> : null}
                             {apps.data?.deliveries.recent.slice(0, 6).map((delivery) => (
-                                <div key={delivery.id} className='flex h-9 items-center gap-2.5 border-b border-line/60 px-4 sm:px-6'>
+                                <div key={`${delivery.id} ${delivery.url}`} className='flex h-9 items-center gap-2.5 border-b border-line/60 px-4 sm:px-6'>
                                     <DeliveryState state={delivery.state} />
                                     <span className='truncate font-mono text-[12px]'>{delivery.type}</span>
                                     <span className='ms-auto shrink-0 text-[12px] text-muted'>{ago(delivery.finishedAt ?? delivery.occurredAt)}</span>

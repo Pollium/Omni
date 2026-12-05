@@ -9,13 +9,13 @@ import { consoleRoutes } from '@omni/contracts/console/routes';
 import { InvitationStatus } from '@omni/contracts/invitation/domain';
 import { OrganizationRole } from '@omni/contracts/organization/domain';
 import { TeamRole } from '@omni/contracts/team/domain';
-import { WebhookDelivery } from '@omni/contracts/webhooks/domain';
 import { OAuthProviderName } from '@/modules/auth/contracts/domain/oauth';
+import { DeliveryJob } from '@/modules/webhooks/contracts/domain/delivery';
 import { defaultOrganizationId } from '@/modules/organizations/services/DefaultOrganization';
 import { teamSeed } from '@/modules/teams/tests/TeamSeed';
 import { userSeed } from '@/modules/user/tests/UserSeed';
 import { config } from '@/shared/config';
-import { deliveries, mails, useApp, useWebhooks } from '@tests/harness';
+import { OTHER_WEBHOOK_URL, WEBHOOK_URL, deliveries, mails, useApp, useWebhooks } from '@tests/harness';
 import { expectError, request } from '@tests/request';
 import { Job, JobType } from 'bullmq';
 import { describe, expect, it, vi } from 'vitest';
@@ -51,7 +51,7 @@ const invite = async (team: Team, email: string, expiresInDays: number) => Invit
     expiresAt: new Date(Date.now() + expiresInDays * DAY_MS)
 }).save();
 
-const job = (delivery: Partial<WebhookDelivery>, fields: Partial<Job>) => ({
+const job = (delivery: Partial<DeliveryJob>, fields: Partial<Job>) => ({
     data: {
         id: 'delivery',
         type: 'user.created',
@@ -285,6 +285,32 @@ describe('ConsoleController', () => {
             }
         });
         expect(res.data().events).toContain('session.revoked');
+    });
+
+    describe('with several webhook receivers', () => {
+        useWebhooks([WEBHOOK_URL, OTHER_WEBHOOK_URL]);
+
+        it('lists the receivers and names the one each delivery went to', async () => {
+            const owner = await admin();
+            const queued: Partial<Record<JobType, Job[]>> = {
+                completed: [
+                    job({ id: 'sent', url: WEBHOOK_URL, occurredAt: '2026-11-24T09:00:00.000Z' }, {}),
+                    job({ id: 'sent', url: OTHER_WEBHOOK_URL, occurredAt: '2026-11-24T09:00:00.000Z' }, {}),
+                    job({ id: 'before', occurredAt: '2026-11-24T08:00:00.000Z' }, {})
+                ]
+            };
+            vi.spyOn(BaseQueue.prototype, 'jobs').mockImplementation(async (states) => states.flatMap((state) => queued[state] ?? []));
+            vi.spyOn(BaseQueue.prototype, 'count').mockResolvedValue(0);
+
+            const res = await request(ctx.app, consoleRoutes.apps, { as: owner.id });
+
+            expect(res.data().webhookUrls).toEqual([WEBHOOK_URL, OTHER_WEBHOOK_URL]);
+            expect(res.data().deliveries.recent).toMatchObject([
+                { id: 'sent', url: WEBHOOK_URL },
+                { id: 'sent', url: OTHER_WEBHOOK_URL },
+                { id: 'before', url: WEBHOOK_URL }
+            ]);
+        });
     });
 
     it('shows the settings it reads from env, with no secret in them', async () => {

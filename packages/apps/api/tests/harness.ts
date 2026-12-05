@@ -16,6 +16,8 @@ export type { TestApp };
 
 export const WEBHOOK_URL = 'https://hooks.example.test/omni';
 
+export const OTHER_WEBHOOK_URL = 'https://other.example.test/omni';
+
 export const MEMBERSHIP_HOOK_URL = 'https://hooks.example.test/membership';
 
 export const SERVICE = { [config.serviceKeyHeader]: config.serviceKey };
@@ -49,7 +51,7 @@ const useWebhookSettings = (patch: Partial<typeof config.webhooks>) => {
     });
 };
 
-export const useWebhooks = () => useWebhookSettings({ url: WEBHOOK_URL });
+export const useWebhooks = (urls: string[] = [WEBHOOK_URL]) => useWebhookSettings({ urls });
 
 export const useMembershipHook = () => useWebhookSettings({ membershipUrl: MEMBERSHIP_HOOK_URL });
 

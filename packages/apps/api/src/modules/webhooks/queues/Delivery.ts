@@ -1,11 +1,12 @@
 import Signature from '../services/Signature';
 import BaseQueue from '@readable/queues/BaseQueue';
-import { SIGNATURE_HEADER, WebhookDelivery } from '@omni/contracts/webhooks/domain';
+import { SIGNATURE_HEADER } from '@omni/contracts/webhooks/domain';
 import { WebhookError } from '../contracts/domain/errors';
+import { DeliveryJob } from '../contracts/domain/delivery';
 import { config } from '@/shared/config';
 import { JobsOptions } from 'bullmq';
 
-export default class DeliveryQueue extends BaseQueue<WebhookDelivery>{
+export default class DeliveryQueue extends BaseQueue<DeliveryJob>{
     readonly name = 'webhook-delivery';
     #signature = new Signature();
 
@@ -18,9 +19,13 @@ export default class DeliveryQueue extends BaseQueue<WebhookDelivery>{
         removeOnComplete: { count: config.webhooks.keepDelivered }
     };
 
-    async process(delivery: WebhookDelivery){
+    receiver(url: string | undefined): string{
+        return url ?? config.webhooks.urls[0];
+    }
+
+    async process({ url, ...delivery }: DeliveryJob){
         const body = JSON.stringify(delivery);
-        const response = await fetch(config.webhooks.url, {
+        const response = await fetch(this.receiver(url), {
             method: 'POST',
             headers: {
                 'content-type': 'application/json',

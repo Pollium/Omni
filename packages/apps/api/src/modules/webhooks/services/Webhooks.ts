@@ -7,8 +7,6 @@ const deliveries = new DeliveryQueue();
 
 export default class Webhooks{
     async publish<K extends WebhookType>(type: K, payload: WebhookEvents[K]){
-        if(config.webhooks.url === '') return;
-
         const delivery = {
             id: randomUUID(),
             type,
@@ -16,6 +14,9 @@ export default class Webhooks{
             occurredAt: new Date().toISOString()
         } as WebhookDelivery;
 
-        await deliveries.add(delivery, { jobId: delivery.id });
+        await Promise.all(config.webhooks.urls.map((url, index) => deliveries.add(
+            { ...delivery, url },
+            { jobId: index === 0 ? delivery.id : `${delivery.id}.${index}` }
+        )));
     }
 }

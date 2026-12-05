@@ -1,7 +1,7 @@
 import BaseQueue from '@readable/queues/BaseQueue';
 import DeliveryQueue from '../queues/Delivery';
 import Webhooks from '../services/Webhooks';
-import { enqueued, useWebhooks } from '@tests/harness';
+import { OTHER_WEBHOOK_URL, WEBHOOK_URL, enqueued, useWebhooks } from '@tests/harness';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 describe('Webhooks', () => {
@@ -34,7 +34,8 @@ describe('Webhooks', () => {
                     userId: 'user-1',
                     cutoff: 1_800_000_000
                 },
-                occurredAt: expect.any(String)
+                occurredAt: expect.any(String),
+                url: WEBHOOK_URL
             });
 
             expect(Math.abs(Date.parse(delivery.occurredAt) - Date.now())).toBeLessThan(5_000);
@@ -47,6 +48,24 @@ describe('Webhooks', () => {
 
             const [first, second] = enqueued(DeliveryQueue);
             expect(first.id).not.toBe(second.id);
+        });
+    });
+
+    describe('with several webhook receivers', () => {
+        useWebhooks([WEBHOOK_URL, OTHER_WEBHOOK_URL]);
+
+        it('queues one job per receiver, all carrying the same delivery, each under its own job id', async () => {
+            await webhooks.publish('user.removed', { userId: 'user-1' });
+
+            const [first] = enqueued(DeliveryQueue);
+            expect(enqueued(DeliveryQueue)).toEqual([
+                { ...first, url: WEBHOOK_URL },
+                { ...first, url: OTHER_WEBHOOK_URL }
+            ]);
+            expect(vi.mocked(BaseQueue.prototype.add).mock.calls.map(([, options]) => options)).toEqual([
+                { jobId: first.id },
+                { jobId: `${first.id}.1` }
+            ]);
         });
     });
 });
