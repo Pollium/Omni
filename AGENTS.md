@@ -36,6 +36,8 @@ api ──signed POST──▶ MEMBERSHIP_HOOK_URL (may this org take one more m
 - Every webhook body is `{ id, type, payload, occurredAt }` with
   `omni-signature: t=<unix>,v1=<hex hmac-sha256(SERVICE_KEY, "<t>.<body>")>`; non-2xx answers are retried
   with backoff. Deliveries can repeat, so dedupe on `id`.
+- `WEBHOOK_URL` takes one URL or several separated by commas. Each URL gets its own copy of every
+  delivery, with the same `id`, and a receiver that refuses is retried on its own.
 - Roles are free strings (`^[a-z][a-z0-9_-]{0,31}$`) the product grants over the directory; Omni gives
   them no meaning, except `admin`, which opens Omni's console.
 - The console lives at `${WEB_URL}/admin`. It signs in through the same pages as an app whose id is

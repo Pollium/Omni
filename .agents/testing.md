@@ -29,7 +29,8 @@ app through the typia transform; a cold cache looks like a hang.
   - `authHeader(userId)` signs a session;
   - `SERVICE` is the `x-omni-key` header;
   - `mails()` and `deliveries(type)` read what the code put on the mail and webhook queues;
-  - `useWebhooks()` / `useMembershipHook()` turn the URLs on for a `describe` block;
+  - `useWebhooks()` / `useMembershipHook()` turn the URLs on for a `describe` block, and
+    `useWebhooks([WEBHOOK_URL, OTHER_WEBHOOK_URL])` sets several webhook receivers;
   - `expectSigned(header, body)` recomputes a signature.
 - Seeds live next to each module's tests (`user/tests/UserSeed.ts`, `teams/tests/TeamSeed.ts`, …).
 

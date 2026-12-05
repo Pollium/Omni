@@ -49,7 +49,8 @@ APPS=[{"id":"web","url":"http://localhost:5173"}]
 
 `APPS` lists your product's frontends. The first one is home. Leave the OAuth, SMTP and webhook
 variables empty until you need them; a provider shows on the sign-in page once both its id and its
-secret are set.
+secret are set. `WEBHOOK_URL` takes one address, or several separated by commas, and each of them gets
+every webhook.
 
 **2. Start it.**
 

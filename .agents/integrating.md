@@ -68,6 +68,12 @@ members and teams. Removing a user there is the same as the person deleting thei
 
 ## 5. Receive webhooks
 
+`WEBHOOK_URL` takes one URL or several separated by commas
+(`https://api.acme.com/iam/webhooks,https://billing.acme.com/omni/webhooks`). Every URL receives every
+delivery, signed the same way and with the same `id`, and each is retried on its own, so a receiver
+that is down never holds back or repeats the others. Omni refuses to start when an entry is not an
+`http` or `https` URL.
+
 ```ts
 const [, at, digest] = /^t=(\d+),v1=([0-9a-f]{64})$/.exec(req.headers['omni-signature']);
 const expected = hmacSha256(SERVICE_KEY, `${at}.${rawBody}`);
