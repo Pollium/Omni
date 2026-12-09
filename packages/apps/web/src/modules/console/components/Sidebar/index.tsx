@@ -52,7 +52,6 @@ const Sidebar = ({ name, main, sections, footer, member, signOutHref, onSearch }
         <aside className='hidden w-[236px] shrink-0 flex-col gap-4 px-2 pb-2 pt-2 lg:flex'>
             <div className='flex items-center gap-1'>
                 <span className='flex h-8 min-w-0 flex-1 items-center gap-2 px-1.5'>
-                    <span className='grid size-5 shrink-0 place-items-center rounded-[5px] bg-foreground text-[11px] font-semibold text-panel'>{name.charAt(0).toUpperCase()}</span>
                     <span className='truncate text-[13px] font-medium'>{name}</span>
                     <span className='text-[12px] text-faint'>Omni</span>
                 </span>
