@@ -18,7 +18,7 @@ msgid "{0, plural, one {# day} other {# days}}"
 msgstr "{0, plural, one {# día} other {# días}}"
 
 #. placeholder {0}: data.events.length
-#: src/modules/console/pages/admin/Admin/Apps/index.tsx:42
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:33
 msgid "{0, plural, one {# event} other {# events}}"
 msgstr "{0, plural, one {# evento} other {# eventos}}"
 
@@ -26,6 +26,11 @@ msgstr "{0, plural, one {# evento} other {# eventos}}"
 #: src/modules/console/pages/admin/Admin/index.tsx:72
 msgid "{0, plural, one {# expired} other {# expired}}"
 msgstr "{0, plural, one {# vencida} other {# vencidas}}"
+
+#. placeholder {0}: data.deliveries.failed
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:43
+msgid "{0, plural, one {# failed} other {# failed}}"
+msgstr "{0, plural, one {# falló} other {# fallaron}}"
 
 #. placeholder {0}: data.invitationTtlHours
 #: src/modules/console/pages/admin/Admin/Settings/index.tsx:51
@@ -39,9 +44,14 @@ msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, one {# persona} other {# personas}}"
 
 #. placeholder {0}: delivery.attempts
-#: src/modules/console/pages/admin/Admin/Apps/index.tsx:66
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:55
 msgid "{0, plural, one {# try so far} other {# tries so far}}"
 msgstr "{0, plural, one {# intento hasta ahora} other {# intentos hasta ahora}}"
+
+#. placeholder {0}: data.deliveries.pending
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:42
+msgid "{0, plural, one {# waiting} other {# waiting}}"
+msgstr "{0, plural, one {# pendiente} other {# pendientes}}"
 
 #. placeholder {0}: count(now)
 #: src/modules/console/pages/admin/Admin/index.tsx:79
@@ -138,16 +148,12 @@ msgid "Anything"
 msgstr "Cualquiera"
 
 #: src/modules/console/hooks/use-places.ts:24
-#: src/modules/console/pages/admin/Admin/Apps/index.tsx:27
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:18
 #: src/modules/console/pages/admin/Admin/index.tsx:125
 msgid "Apps"
 msgstr "Apps"
 
-#: src/modules/console/pages/admin/Admin/Apps/index.tsx:45
-msgid "Asked before an invitation is accepted"
-msgstr "Se le pregunta antes de aceptar una invitación"
-
-#: src/modules/console/pages/admin/Admin/Apps/index.tsx:40
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:31
 msgid "Backend"
 msgstr "Backend"
 
@@ -222,7 +228,7 @@ msgstr "Se eliminó {0}"
 msgid "Delivered"
 msgstr "Entregado"
 
-#: src/modules/console/pages/admin/Admin/Apps/index.tsx:52
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:39
 msgid "Deliveries"
 msgstr "Entregas"
 
@@ -250,10 +256,6 @@ msgstr "Correo"
 msgid "Email and password"
 msgstr "Correo y contraseña"
 
-#: src/modules/console/pages/admin/Admin/Apps/index.tsx:56
-msgid "Events"
-msgstr "Eventos"
-
 #: src/modules/console/pages/admin/Admin/Organization/index.tsx:107
 msgid "Expired"
 msgstr "Venció"
@@ -262,10 +264,6 @@ msgstr "Venció"
 #: src/modules/console/pages/admin/Admin/Organization/index.tsx:107
 msgid "Expires {0}"
 msgstr "Vence {0}"
-
-#: src/modules/console/pages/admin/Admin/Apps/index.tsx:55
-msgid "Failed"
-msgstr "Fallaron"
 
 #: src/modules/console/pages/admin/Admin/Users/index.tsx:149
 #: src/modules/console/pages/admin/Admin/Users/index.tsx:152
@@ -296,7 +294,7 @@ msgid "Group by"
 msgstr "Agrupar por"
 
 #: src/modules/console/hooks/use-places.ts:16
-#: src/modules/console/pages/admin/Admin/Apps/index.tsx:34
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:26
 #: src/modules/console/pages/admin/Admin/index.tsx:61
 msgid "Home"
 msgstr "Inicio"
@@ -327,7 +325,7 @@ msgstr "Invitaciones"
 msgid "Invitations expire after"
 msgstr "Las invitaciones vencen en"
 
-#: src/modules/console/pages/admin/Admin/Apps/index.tsx:35
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:25
 msgid "Its own sign-up"
 msgstr "Registro propio"
 
@@ -390,7 +388,7 @@ msgstr "Sin acceso todavía"
 msgid "No teams yet"
 msgstr "Todavía no hay equipos"
 
-#: src/modules/console/pages/admin/Admin/Apps/index.tsx:58
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:46
 #: src/modules/console/pages/admin/Admin/index.tsx:126
 msgid "No webhook receiver is set."
 msgstr "No hay un receptor de webhooks."
@@ -424,12 +422,12 @@ msgstr "Ninguno: el correo solo queda en el registro"
 msgid "Not delivered"
 msgstr "No se entregó"
 
-#: src/modules/console/pages/admin/Admin/Apps/index.tsx:41
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:32
 #: src/modules/console/pages/admin/Admin/Settings/index.tsx:61
 msgid "Not set"
 msgstr "Sin configurar"
 
-#: src/modules/console/pages/admin/Admin/Apps/index.tsx:44
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:35
 msgid "Not set: every invitation is accepted"
 msgstr "Sin configurar: toda invitación se acepta"
 
@@ -443,7 +441,7 @@ msgstr "Sin verificar"
 msgid "Nothing matches “{text}”"
 msgstr "Nada coincide con «{text}»"
 
-#: src/modules/console/pages/admin/Admin/Apps/index.tsx:58
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:46
 msgid "Nothing sent yet."
 msgstr "Todavía no se ha enviado nada."
 
@@ -459,9 +457,9 @@ msgstr "Apagado"
 msgid "Omni reads all of this from its environment. Change it there and restart Omni."
 msgstr "Omni lee todo esto de sus variables de entorno. Cámbialo ahí y reinicia Omni."
 
-#: src/modules/console/pages/admin/Admin/Apps/index.tsx:35
-msgid "Omni's sign-up"
-msgstr "Registro de Omni"
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:31
+msgid "Omni sends every event to the webhooks, and asks about organization seats before an invitation is accepted."
+msgstr "Omni envía cada evento a los webhooks y pregunta por los cupos de la organización antes de aceptar una invitación."
 
 #: src/modules/console/pages/admin/Admin/Settings/index.tsx:61
 #: src/modules/console/pages/admin/Admin/Settings/index.tsx:72
@@ -479,7 +477,7 @@ msgstr "Entra a este panel"
 msgid "Organization"
 msgstr "Organización"
 
-#: src/modules/console/pages/admin/Admin/Apps/index.tsx:44
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:35
 msgid "Organization seats"
 msgstr "Cupos de la organización"
 
@@ -530,7 +528,7 @@ msgstr "Roles"
 #: src/modules/console/components/CommandMenu/index.tsx:83
 #: src/modules/console/components/CommandMenu/index.tsx:94
 #: src/modules/console/components/Shell/index.tsx:93
-#: src/modules/console/components/Sidebar/index.tsx:59
+#: src/modules/console/components/Sidebar/index.tsx:58
 #: src/modules/console/pages/admin/Admin/Roles/index.tsx:100
 #: src/modules/console/pages/admin/Admin/Users/index.tsx:140
 #: src/modules/console/pages/admin/Admin/Users/index.tsx:141
@@ -563,7 +561,7 @@ msgstr "Enviamos un enlace a {0}"
 msgid "Server"
 msgstr "Servidor"
 
-#: src/modules/console/pages/admin/Admin/Apps/index.tsx:47
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:36
 msgid "Service key"
 msgstr "Clave de servicio"
 
@@ -583,8 +581,8 @@ msgstr "Compartidos"
 msgid "Show {0} more"
 msgstr "Mostrar {0} más"
 
-#: src/modules/console/components/Sidebar/index.tsx:77
-#: src/modules/console/components/Sidebar/index.tsx:77
+#: src/modules/console/components/Sidebar/index.tsx:76
+#: src/modules/console/components/Sidebar/index.tsx:76
 msgid "Sign out"
 msgstr "Cerrar sesión"
 
@@ -593,7 +591,7 @@ msgstr "Cerrar sesión"
 msgid "Sign out everywhere"
 msgstr "Cerrar todas sus sesiones"
 
-#: src/modules/console/pages/admin/Admin/Apps/index.tsx:31
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:22
 #: src/modules/console/pages/admin/Admin/Settings/index.tsx:55
 msgid "Sign-in"
 msgstr "Inicio de sesión"
@@ -633,13 +631,13 @@ msgstr "Términos"
 msgid "That didn't work. Try again."
 msgstr "No funcionó. Inténtalo de nuevo."
 
-#: src/modules/console/pages/admin/Admin/Apps/index.tsx:27
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:18
 msgid "The apps that sign in with Omni, and what Omni tells them. Omni reads these from its environment."
 msgstr "Las apps que entran con Omni y lo que Omni les avisa. Omni lee esto de sus variables de entorno."
 
-#: src/modules/console/pages/admin/Admin/Apps/index.tsx:52
-msgid "The last webhooks Omni sent, with the ones still waiting or failing."
-msgstr "Los últimos webhooks que envió Omni, con los que esperan o fallan."
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:39
+msgid "The last webhooks Omni sent."
+msgstr "Los últimos webhooks que envió Omni."
 
 #: src/modules/console/pages/admin/Admin/Organization/index.tsx:83
 msgid "the one Omni makes with each account"
@@ -679,22 +677,17 @@ msgstr "Correo verificado"
 msgid "Verified their email"
 msgstr "Verificó su correo"
 
-#: src/modules/console/pages/admin/Admin/Apps/index.tsx:54
 #: src/modules/console/pages/admin/Admin/Organization/index.tsx:96
 msgid "Waiting"
 msgstr "Pendientes"
 
-#: src/modules/console/pages/admin/Admin/Apps/index.tsx:41
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:32
 msgid "Webhooks"
 msgstr "Webhooks"
 
-#: src/modules/console/pages/admin/Admin/Apps/index.tsx:40
-msgid "What the product's backend hears from Omni, and the key it asks Omni with."
-msgstr "Lo que el backend del producto recibe de Omni y la clave con la que le pregunta."
-
-#: src/modules/console/pages/admin/Admin/Apps/index.tsx:31
-msgid "Where each app goes back to after someone signs in. They come from APPS."
-msgstr "A dónde vuelve cada app después de entrar. Vienen de APPS."
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:22
+msgid "Where each app returns after sign-in. New accounts sign up in Omni unless the app has its own."
+msgstr "A dónde vuelve cada app después de entrar. Las cuentas nuevas se registran en Omni, salvo que la app tenga su propio registro."
 
 #: src/modules/console/pages/admin/Admin/Settings/index.tsx:70
 msgid "Where reset links and invitations leave from."
