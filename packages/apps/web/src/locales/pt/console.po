@@ -1,0 +1,714 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-09 23:02-0300\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: pt\n"
+
+#. placeholder {0}: data.verified
+#: src/modules/console/pages/admin/Admin/index.tsx:71
+msgid "{0, plural, one {# account} other {# accounts}}"
+msgstr ""
+
+#. placeholder {0}: data.invitationTtlHours / HOURS_PER_DAY
+#: src/modules/console/pages/admin/Admin/Settings/index.tsx:50
+msgid "{0, plural, one {# day} other {# days}}"
+msgstr ""
+
+#. placeholder {0}: data.events.length
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:33
+msgid "{0, plural, one {# event} other {# events}}"
+msgstr ""
+
+#. placeholder {0}: data.expiredInvitations
+#: src/modules/console/pages/admin/Admin/index.tsx:72
+msgid "{0, plural, one {# expired} other {# expired}}"
+msgstr ""
+
+#. placeholder {0}: data.deliveries.failed
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:43
+msgid "{0, plural, one {# failed} other {# failed}}"
+msgstr ""
+
+#. placeholder {0}: data.invitationTtlHours
+#: src/modules/console/pages/admin/Admin/Settings/index.tsx:51
+msgid "{0, plural, one {# hour} other {# hours}}"
+msgstr ""
+
+#. placeholder {0}: team.members
+#: src/modules/console/components/UserTeams/index.tsx:26
+#: src/modules/console/pages/admin/Admin/Organization/index.tsx:35
+msgid "{0, plural, one {# person} other {# people}}"
+msgstr ""
+
+#. placeholder {0}: delivery.attempts
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:55
+msgid "{0, plural, one {# try so far} other {# tries so far}}"
+msgstr ""
+
+#. placeholder {0}: data.deliveries.pending
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:42
+msgid "{0, plural, one {# waiting} other {# waiting}}"
+msgstr ""
+
+#. placeholder {0}: count(now)
+#: src/modules/console/pages/admin/Admin/index.tsx:79
+msgid "{0} in total"
+msgstr ""
+
+#. placeholder {0}: user.email
+#: src/modules/console/components/PersonMenu/index.tsx:89
+msgid "{0} loses their account, their teams and their sessions in every app. The apps hear about it. This can't be undone."
+msgstr ""
+
+#. placeholder {0}: user.fullName
+#: src/modules/console/pages/admin/Admin/Roles/index.tsx:63
+msgid "{0} now holds {role}"
+msgstr ""
+
+#. placeholder {0}: count(recent[hover].count)
+#. placeholder {1}: shortDate(recent[hover].date)
+#: src/modules/console/pages/admin/Admin/index.tsx:79
+msgid "{0} on {1}"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/index.tsx:70
+msgid "{change} on the {days} days before"
+msgstr ""
+
+#. placeholder {0}: count(now)
+#: src/modules/console/pages/admin/Admin/index.tsx:69
+msgid "+{0} in {days} days"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/index.tsx:55
+msgid "120 days"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/index.tsx:54
+msgid "30 days"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/index.tsx:53
+msgid "7 days"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Settings/index.tsx:55
+msgid "A provider shows on the sign-in page once it has its client id and secret."
+msgstr ""
+
+#: src/modules/console/utils/console-error.ts:9
+msgid "A role is lowercase letters, numbers, dashes or underscores."
+msgstr ""
+
+#: src/modules/console/hooks/use-places.ts:21
+msgid "Access"
+msgstr ""
+
+#: src/modules/console/components/Peek/index.tsx:46
+msgid "Account"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/index.tsx:69
+msgid "Accounts"
+msgstr ""
+
+#: src/modules/console/components/CommandMenu/index.tsx:55
+#: src/modules/console/components/PersonMenu/index.tsx:58
+#: src/modules/console/components/PersonMenu/index.tsx:62
+msgid "Actions"
+msgstr ""
+
+#: src/modules/console/components/Activity/index.tsx:41
+msgid "Activity"
+msgstr ""
+
+#: src/modules/console/components/UserTeams/index.tsx:11
+msgid "Admin"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Users/index.tsx:62
+msgid "All"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Settings/index.tsx:66
+msgid "Always"
+msgstr ""
+
+#. placeholder {0}: count(entry.count - entry.holders.length)
+#: src/modules/console/pages/admin/Admin/Roles/index.tsx:86
+msgid "And {0} more"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Users/index.tsx:158
+#: src/modules/console/pages/admin/Admin/Users/index.tsx:160
+msgid "Anything"
+msgstr ""
+
+#: src/modules/console/hooks/use-places.ts:24
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:18
+#: src/modules/console/pages/admin/Admin/index.tsx:125
+msgid "Apps"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:31
+msgid "Backend"
+msgstr ""
+
+#: src/modules/console/components/Properties/index.tsx:54
+msgid "Came from"
+msgstr ""
+
+#: src/modules/console/components/Properties/index.tsx:55
+msgid "Campaign"
+msgstr ""
+
+#: src/modules/console/components/PersonMenu/index.tsx:92
+msgid "Cancel"
+msgstr ""
+
+#: src/modules/console/components/Dialog/index.tsx:50
+#: src/modules/console/components/Peek/index.tsx:52
+msgid "Close"
+msgstr ""
+
+#: src/modules/console/components/PersonMenu/index.tsx:51
+msgid "Copied the ID"
+msgstr ""
+
+#: src/modules/console/components/PersonMenu/index.tsx:71
+#: src/modules/console/components/PersonMenu/index.tsx:73
+msgid "Copy the ID"
+msgstr ""
+
+#: src/modules/console/components/Activity/index.tsx:22
+msgid "Created an account"
+msgstr ""
+
+#: src/modules/console/components/Activity/index.tsx:24
+msgid "Created an account with <0>{method}</0>"
+msgstr ""
+
+#: src/modules/console/components/Activity/index.tsx:25
+msgid "Created an account with <0>{method}</0> from {source}"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Users/index.tsx:183
+msgid "Day joined"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Organization/index.tsx:66
+msgid "Default"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Settings/index.tsx:47
+msgid "Default organization"
+msgstr ""
+
+#. placeholder {0}: user.fullName
+#: src/modules/console/components/PersonMenu/index.tsx:87
+msgid "Delete {0}'s account?"
+msgstr ""
+
+#: src/modules/console/components/PersonMenu/index.tsx:77
+#: src/modules/console/components/PersonMenu/index.tsx:79
+#: src/modules/console/components/PersonMenu/index.tsx:86
+#: src/modules/console/components/PersonMenu/index.tsx:94
+msgid "Delete account"
+msgstr ""
+
+#. placeholder {0}: user.email
+#: src/modules/console/components/PersonMenu/index.tsx:38
+msgid "Deleted {0}"
+msgstr ""
+
+#: src/modules/console/components/DeliveryState/index.tsx:8
+msgid "Delivered"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:39
+msgid "Deliveries"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/index.tsx:125
+msgid "Deliveries to the apps"
+msgstr ""
+
+#: src/modules/console/components/Properties/index.tsx:54
+msgid "Direct"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Users/index.tsx:177
+msgid "Display"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Roles/index.tsx:90
+msgid "Each app decides what a role lets someone do. Omni keeps who holds it."
+msgstr ""
+
+#: src/modules/console/components/Properties/index.tsx:41
+msgid "Email"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Settings/index.tsx:65
+msgid "Email and password"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Organization/index.tsx:107
+msgid "Expired"
+msgstr ""
+
+#. placeholder {0}: until(invitation.expiresAt).toLowerCase()
+#: src/modules/console/pages/admin/Admin/Organization/index.tsx:107
+msgid "Expires {0}"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Users/index.tsx:149
+#: src/modules/console/pages/admin/Admin/Users/index.tsx:152
+msgid "Filter"
+msgstr ""
+
+#: src/modules/console/components/CommandMenu/index.tsx:95
+msgid "Find someone or type a command…"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Roles/index.tsx:73
+#: src/modules/console/pages/admin/Admin/Roles/index.tsx:93
+#: src/modules/console/pages/admin/Admin/Roles/index.tsx:94
+msgid "Give a role"
+msgstr ""
+
+#: src/modules/console/components/CommandMenu/index.tsx:55
+msgid "Give a role…"
+msgstr ""
+
+#: src/modules/console/components/CommandMenu/index.tsx:56
+msgid "Go to"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Users/index.tsx:180
+#: src/modules/console/pages/admin/Admin/Users/index.tsx:182
+msgid "Group by"
+msgstr ""
+
+#: src/modules/console/hooks/use-places.ts:16
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:26
+#: src/modules/console/pages/admin/Admin/index.tsx:61
+msgid "Home"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/index.tsx:112
+#: src/modules/console/pages/admin/Admin/Users/index.tsx:183
+msgid "How they sign in"
+msgstr ""
+
+#: src/modules/console/components/UserTeams/index.tsx:18
+msgid "In no team"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/index.tsx:70
+msgid "In the last {days} days"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Settings/index.tsx:43
+msgid "Instance"
+msgstr ""
+
+#: src/modules/console/hooks/use-places.ts:31
+#: src/modules/console/pages/admin/Admin/Organization/index.tsx:72
+msgid "Invitations"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Settings/index.tsx:48
+msgid "Invitations expire after"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:25
+msgid "Its own sign-up"
+msgstr ""
+
+#: src/modules/console/components/Properties/index.tsx:56
+msgid "Joined"
+msgstr ""
+
+#. placeholder {0}: team.name
+#: src/modules/console/components/Activity/index.tsx:34
+msgid "Joined <0>{0}</0>"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Settings/index.tsx:77
+msgid "Legal"
+msgstr ""
+
+#. placeholder {0}: team.name
+#: src/modules/console/components/Activity/index.tsx:33
+msgid "Made <0>{0}</0>"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Settings/index.tsx:70
+msgid "Mail"
+msgstr ""
+
+#: src/modules/console/components/UserTeams/index.tsx:12
+msgid "Member"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Organization/index.tsx:81
+msgid "more than one person"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Settings/index.tsx:44
+msgid "Name"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Users/index.tsx:183
+msgid "No grouping"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Organization/index.tsx:95
+msgid "No invitation is waiting."
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Settings/index.tsx:78
+#: src/modules/console/pages/admin/Admin/Settings/index.tsx:79
+msgid "No link"
+msgstr ""
+
+#: src/modules/console/components/RolePicker/index.tsx:21
+msgid "No role"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Users/index.tsx:56
+msgid "No sign-in yet"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Organization/index.tsx:90
+msgid "No teams yet"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:46
+#: src/modules/console/pages/admin/Admin/index.tsx:126
+msgid "No webhook receiver is set."
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Roles/index.tsx:103
+msgid "Nobody else to give it to"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Roles/index.tsx:77
+msgid "Nobody holds a role yet."
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Users/index.tsx:244
+msgid "Nobody matches"
+msgstr ""
+
+#: src/modules/console/components/Properties/index.tsx:45
+#: src/modules/console/components/Properties/index.tsx:47
+msgid "None"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/index.tsx:72
+msgid "None expired"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Settings/index.tsx:71
+msgid "None: mail is only written to the log"
+msgstr ""
+
+#: src/modules/console/components/DeliveryState/index.tsx:9
+msgid "Not delivered"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:32
+#: src/modules/console/pages/admin/Admin/Settings/index.tsx:61
+msgid "Not set"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:35
+msgid "Not set: every invitation is accepted"
+msgstr ""
+
+#: src/modules/console/components/Properties/index.tsx:43
+#: src/modules/console/components/UserRow/index.tsx:33
+#: src/modules/console/pages/admin/Admin/Users/index.tsx:64
+msgid "Not verified"
+msgstr ""
+
+#: src/modules/console/components/CommandMenu/index.tsx:101
+msgid "Nothing matches “{text}”"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:46
+msgid "Nothing sent yet."
+msgstr ""
+
+#: src/modules/console/components/Properties/index.tsx:34
+msgid "Nothing yet"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Settings/index.tsx:72
+msgid "Off"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Settings/index.tsx:39
+msgid "Omni reads all of this from its environment. Change it there and restart Omni."
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:31
+msgid "Omni sends every event to the webhooks, and asks about organization seats before an invitation is accepted."
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Settings/index.tsx:61
+#: src/modules/console/pages/admin/Admin/Settings/index.tsx:72
+msgid "On"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Roles/index.tsx:80
+msgid "Opens this console"
+msgstr ""
+
+#: src/modules/console/components/Properties/index.tsx:46
+#: src/modules/console/hooks/use-places.ts:28
+#: src/modules/console/hooks/use-places.ts:30
+#: src/modules/console/pages/admin/Admin/Organization/index.tsx:65
+msgid "Organization"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:35
+msgid "Organization seats"
+msgstr ""
+
+#: src/modules/console/components/UserTeams/index.tsx:10
+msgid "Owner"
+msgstr ""
+
+#: src/modules/console/hooks/use-method-label.ts:10
+msgid "Password"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/index.tsx:72
+msgid "Pending invitations"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Organization/index.tsx:83
+msgid "Personal"
+msgstr ""
+
+#: src/modules/console/components/Properties/index.tsx:45
+msgid "Phone"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Settings/index.tsx:79
+msgid "Privacy"
+msgstr ""
+
+#: src/modules/console/components/DeliveryState/index.tsx:11
+msgid "Queued"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/index.tsx:97
+msgid "Recent sign-ups"
+msgstr ""
+
+#: src/modules/console/components/DeliveryState/index.tsx:10
+msgid "Retrying"
+msgstr ""
+
+#: src/modules/console/components/Properties/index.tsx:30
+#: src/modules/console/components/RolePicker/index.tsx:20
+#: src/modules/console/components/RolePicker/index.tsx:24
+#: src/modules/console/hooks/use-places.ts:23
+#: src/modules/console/pages/admin/Admin/Roles/index.tsx:74
+msgid "Roles"
+msgstr ""
+
+#: src/modules/console/components/CommandMenu/index.tsx:83
+#: src/modules/console/components/CommandMenu/index.tsx:94
+#: src/modules/console/components/Shell/index.tsx:93
+#: src/modules/console/components/Sidebar/index.tsx:58
+#: src/modules/console/pages/admin/Admin/Roles/index.tsx:100
+#: src/modules/console/pages/admin/Admin/Users/index.tsx:140
+#: src/modules/console/pages/admin/Admin/Users/index.tsx:141
+msgid "Search"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Roles/index.tsx:100
+msgid "Search by name or email"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/index.tsx:97
+msgid "See all"
+msgstr ""
+
+#: src/modules/console/components/PersonMenu/index.tsx:63
+#: src/modules/console/components/PersonMenu/index.tsx:65
+msgid "Send a password reset link"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Settings/index.tsx:74
+msgid "Sender"
+msgstr ""
+
+#. placeholder {0}: user.email
+#: src/modules/console/components/PersonMenu/index.tsx:49
+msgid "Sent a reset link to {0}"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Settings/index.tsx:71
+msgid "Server"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:36
+msgid "Service key"
+msgstr ""
+
+#: src/modules/console/hooks/use-places.ts:35
+#: src/modules/console/pages/admin/Admin/Settings/index.tsx:39
+msgid "Settings"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Organization/index.tsx:81
+msgid "Shared"
+msgstr ""
+
+#. placeholder {0}: count(Math.min(PAGE, total - loaded.length))
+#. placeholder {0}: count(Math.min(PAGE, total - users.length))
+#: src/modules/console/pages/admin/Admin/Organization/index.tsx:87
+#: src/modules/console/pages/admin/Admin/Users/index.tsx:241
+msgid "Show {0} more"
+msgstr ""
+
+#: src/modules/console/components/Sidebar/index.tsx:76
+#: src/modules/console/components/Sidebar/index.tsx:76
+msgid "Sign out"
+msgstr ""
+
+#: src/modules/console/components/PersonMenu/index.tsx:67
+#: src/modules/console/components/PersonMenu/index.tsx:69
+msgid "Sign out everywhere"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:22
+#: src/modules/console/pages/admin/Admin/Settings/index.tsx:55
+msgid "Sign-in"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Settings/index.tsx:45
+msgid "Sign-in site"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/index.tsx:70
+msgid "Sign-ups"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/index.tsx:77
+msgid "Sign-ups per day"
+msgstr ""
+
+#. placeholder {0}: user.fullName
+#: src/modules/console/components/PersonMenu/index.tsx:50
+msgid "Signed {0} out everywhere"
+msgstr ""
+
+#: src/modules/console/components/Properties/index.tsx:33
+#: src/modules/console/pages/admin/Admin/Users/index.tsx:157
+msgid "Signs in with"
+msgstr ""
+
+#: src/modules/console/components/UserTeams/index.tsx:17
+#: src/modules/console/pages/admin/Admin/Organization/index.tsx:71
+msgid "Teams"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Settings/index.tsx:78
+msgid "Terms"
+msgstr ""
+
+#: src/modules/console/utils/console-error.ts:15
+msgid "That didn't work. Try again."
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:18
+msgid "The apps that sign in with Omni, and what Omni tells them. Omni reads these from its environment."
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:39
+msgid "The last webhooks Omni sent."
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Organization/index.tsx:83
+msgid "the one Omni makes with each account"
+msgstr ""
+
+#: src/modules/console/components/NoAccess/index.tsx:11
+msgid "This console is for admins"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Users/index.tsx:65
+msgid "This week"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/index.tsx:91
+msgid "Today"
+msgstr ""
+
+#: src/modules/console/components/NoAccess/index.tsx:15
+msgid "Use another account"
+msgstr ""
+
+#: src/modules/console/components/CommandMenu/index.tsx:47
+#: src/modules/console/hooks/use-places.ts:17
+#: src/modules/console/pages/admin/Admin/Users/index.tsx:196
+msgid "Users"
+msgstr ""
+
+#: src/modules/console/components/Properties/index.tsx:43
+msgid "Verified"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/index.tsx:71
+msgid "Verified email"
+msgstr ""
+
+#: src/modules/console/components/Activity/index.tsx:28
+msgid "Verified their email"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Organization/index.tsx:96
+msgid "Waiting"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:32
+msgid "Webhooks"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Apps/index.tsx:22
+msgid "Where each app returns after sign-in. New accounts sign up in Omni unless the app has its own."
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Settings/index.tsx:70
+msgid "Where reset links and invitations leave from."
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Settings/index.tsx:65
+msgid "With a link to reset it"
+msgstr ""
+
+#: src/modules/console/pages/admin/Admin/Users/index.tsx:63
+msgid "With a role"
+msgstr ""
+
+#: src/modules/console/utils/console-error.ts:8
+msgid "You can't delete your own account from here."
+msgstr ""
+
+#: src/modules/console/utils/console-error.ts:7
+msgid "You can't take the admin role from yourself."
+msgstr ""
+
+#: src/modules/console/components/NoAccess/index.tsx:12
+msgid "Your account doesn't hold the admin role. Ask an admin to give it to you, or sign in with another account."
+msgstr ""

@@ -42,6 +42,18 @@ export const resetCopy: Record<Language, (facts: ResetFacts) => MailCopy> = {
             label: 'Choose a new password',
             url
         }
+    }),
+    pt: ({ url, minutes }) => ({
+        subject: `Redefina sua senha do ${config.name}`,
+        heading: 'Redefina sua senha',
+        lines: [
+            `Você pediu para mudar a senha da sua conta do ${config.name}. O link expira em ${minutes} minutos.`,
+            'Se não foi você, ignore este e-mail. Sua senha continua a mesma.'
+        ],
+        action: {
+            label: 'Escolher uma nova senha',
+            url
+        }
     })
 };
 
@@ -69,6 +81,18 @@ export const invitationCopy: Record<Language, (facts: InvitationFacts) => MailCo
             label: 'Accept the invitation',
             url
         }
+    }),
+    pt: ({ inviter, team, url, hours }) => ({
+        subject: `${inviter} convidou você para ${team} no ${config.name}`,
+        heading: `Você foi convidado para ${team}`,
+        lines: [
+            `${inviter} convidou você para entrar em ${team} no ${config.name}.`,
+            `O convite expira em ${hours} horas.`
+        ],
+        action: {
+            label: 'Aceitar o convite',
+            url
+        }
     })
 };
 
@@ -88,6 +112,15 @@ export const emailChangedCopy: Record<Language, (facts: EmailChangedFacts) => Ma
         lines: [
             `The email on your account is now ${email}.`,
             'If this was not you, reset your password now.'
+        ],
+        action: null
+    }),
+    pt: ({ email }) => ({
+        subject: `O e-mail da sua conta do ${config.name} mudou`,
+        heading: 'O e-mail da sua conta mudou',
+        lines: [
+            `O e-mail da sua conta agora é ${email}.`,
+            'Se não foi você, redefina sua senha agora.'
         ],
         action: null
     })

@@ -2,7 +2,7 @@ import { Language } from '@omni/contracts/shared/language';
 import { Catalogs } from '../contracts/i18n';
 import { i18n } from '@lingui/core';
 
-const LANGUAGES: readonly Language[] = ['en', 'es'];
+const LANGUAGES: readonly Language[] = ['en', 'es', 'pt'];
 
 const DEFAULT_LANGUAGE: Language = 'en';
 
