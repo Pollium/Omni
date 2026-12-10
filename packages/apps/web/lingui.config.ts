@@ -2,7 +2,7 @@ import { defineConfig } from '@lingui/cli';
 
 export default defineConfig({
     sourceLocale: 'en',
-    locales: ['en', 'es'],
+    locales: ['en', 'es', 'pt'],
     fallbackLocales: { default: 'en' },
     catalogs: [
         {

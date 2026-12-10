@@ -1,0 +1,235 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-09 23:02-0300\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: pt\n"
+
+#: src/modules/auth/components/SignUpForm/index.tsx:60
+msgid "A handle others can find you by"
+msgstr "Um identificador para que outras pessoas encontrem você"
+
+#: src/modules/auth/components/SignUpForm/index.tsx:51
+msgid "Already have an account? <0>Sign in</0>"
+msgstr "Já tem uma conta? <0>Entrar</0>"
+
+#: src/modules/auth/pages/guest/ForgotPassword/index.tsx:48
+#: src/modules/auth/pages/public/Auth/Callback/index.tsx:58
+msgid "Back to sign in"
+msgstr "Voltar para entrar"
+
+#: src/modules/auth/components/TermsNotice/index.tsx:15
+msgid "By using {name}, you agree to our <0>Terms of Service</0> & <1>Privacy Policy</1>."
+msgstr "Ao usar o {name}, você aceita nossos <0>Termos de Serviço</0> e a <1>Política de Privacidade</1>."
+
+#: src/modules/auth/pages/guest/ForgotPassword/index.tsx:44
+msgid "Check your email"
+msgstr "Confira seu e-mail"
+
+#: src/modules/auth/pages/guest/ResetPassword/index.tsx:64
+msgid "Choose a new password"
+msgstr "Escolha uma nova senha"
+
+#: src/modules/auth/pages/public/Auth/Callback/index.tsx:69
+msgid "Completing sign-in…"
+msgstr "Concluindo o acesso…"
+
+#: src/modules/auth/pages/guest/SignIn/index.tsx:93
+msgid "Continue"
+msgstr "Continuar"
+
+#: src/modules/auth/pages/guest/SignIn/index.tsx:80
+msgid "Continue with GitHub"
+msgstr "Continuar com GitHub"
+
+#: src/modules/auth/pages/guest/SignIn/index.tsx:79
+msgid "Continue with Google"
+msgstr "Continuar com Google"
+
+#: src/modules/auth/pages/guest/SignIn/index.tsx:81
+msgid "Continue with Microsoft"
+msgstr "Continuar com Microsoft"
+
+#: src/modules/auth/pages/public/Continue/index.tsx:43
+msgid "Continuing"
+msgstr "Continuando"
+
+#: src/modules/auth/components/SignUpForm/index.tsx:32
+msgid "Could not create the account. Try again."
+msgstr "Não foi possível criar a conta. Tente de novo."
+
+#: src/modules/auth/pages/guest/ResetPassword/index.tsx:33
+msgid "Could not reset the password."
+msgstr "Não foi possível redefinir a senha."
+
+#: src/modules/auth/components/SignInPassword/index.tsx:18
+#: src/modules/auth/pages/guest/ForgotPassword/index.tsx:30
+msgid "Could not send the reset link."
+msgstr "Não foi possível enviar o link de redefinição."
+
+#: src/modules/auth/pages/guest/SignIn/index.tsx:39
+msgid "Could not sign in. Try again."
+msgstr "Não foi possível entrar. Tente de novo."
+
+#: src/modules/auth/components/SignUpForm/index.tsx:71
+msgid "Create account"
+msgstr "Criar conta"
+
+#: src/modules/auth/components/SignUpForm/index.tsx:50
+msgid "Create your {name} account"
+msgstr "Crie sua conta do {name}"
+
+#: src/modules/auth/components/SignUpForm/index.tsx:66
+msgid "Eight characters or more"
+msgstr "Oito caracteres ou mais"
+
+#: src/modules/auth/pages/guest/ResetPassword/index.tsx:65
+msgid "Eight characters or more. Saving it signs you out on your other devices."
+msgstr "Oito caracteres ou mais. Ao salvar, você sai da conta nos seus outros dispositivos."
+
+#: src/modules/auth/components/SignUpForm/index.tsx:58
+#: src/modules/auth/components/SignUpForm/index.tsx:58
+#: src/modules/auth/pages/guest/ForgotPassword/index.tsx:61
+#: src/modules/auth/pages/guest/ForgotPassword/index.tsx:61
+#: src/modules/auth/pages/guest/SignIn/index.tsx:86
+#: src/modules/auth/pages/guest/SignIn/index.tsx:86
+msgid "Email"
+msgstr "E-mail"
+
+#: src/modules/auth/components/SignInPassword/index.tsx:47
+msgid "Forgot it?"
+msgstr "Esqueceu?"
+
+#: src/modules/auth/pages/guest/ForgotPassword/index.tsx:45
+msgid "If <0>{sentTo}</0> has a {name} account, a link to choose a new password is on its way."
+msgstr "Se <0>{sentTo}</0> tiver uma conta do {name}, um link para escolher uma nova senha está a caminho."
+
+#: src/modules/auth/components/Pending/index.tsx:7
+msgid "Loading"
+msgstr "Carregando"
+
+#: src/modules/auth/pages/public/Auth/Callback/index.tsx:27
+msgid "Missing authorization code."
+msgstr "Falta o código de autorização."
+
+#: src/modules/auth/components/SignUpForm/index.tsx:59
+msgid "Name"
+msgstr "Nome"
+
+#: src/modules/auth/pages/guest/ResetPassword/index.tsx:72
+#: src/modules/auth/pages/guest/ResetPassword/index.tsx:74
+msgid "New password"
+msgstr "Nova senha"
+
+#: src/modules/auth/pages/guest/SignIn/index.tsx:77
+msgid "or"
+msgstr "ou"
+
+#: src/modules/auth/components/SignInPassword/index.tsx:39
+#: src/modules/auth/components/SignInPassword/index.tsx:51
+#: src/modules/auth/components/SignUpForm/index.tsx:64
+msgid "Password"
+msgstr "Senha"
+
+#: src/modules/auth/pages/guest/ForgotPassword/index.tsx:69
+#: src/modules/auth/pages/guest/ResetPassword/index.tsx:84
+msgid "Remembered your password? <0>Sign in</0>"
+msgstr "Lembrou sua senha? <0>Entre</0>"
+
+#: src/modules/auth/pages/guest/ResetPassword/index.tsx:56
+msgid "Request a new link"
+msgstr "Pedir um novo link"
+
+#: src/modules/auth/components/SignInPassword/index.tsx:47
+msgid "Resend"
+msgstr "Reenviar"
+
+#: src/modules/auth/pages/guest/ResetPassword/index.tsx:53
+msgid "Reset links expire and work only once."
+msgstr "Os links de redefinição expiram e só funcionam uma vez."
+
+#: src/modules/auth/pages/guest/ForgotPassword/index.tsx:56
+msgid "Reset your password"
+msgstr "Redefina sua senha"
+
+#: src/modules/auth/utils/error-messages.ts:11
+msgid "Review the form: some fields are missing or invalid."
+msgstr "Revise o formulário: há campos faltando ou inválidos."
+
+#: src/modules/auth/pages/guest/ResetPassword/index.tsx:79
+msgid "Save and sign in"
+msgstr "Salvar e entrar"
+
+#: src/modules/auth/pages/guest/ForgotPassword/index.tsx:64
+msgid "Send link"
+msgstr "Enviar link"
+
+#: src/modules/auth/pages/guest/SignIn/index.tsx:93
+msgid "Sign in"
+msgstr "Entrar"
+
+#: src/modules/auth/pages/public/Auth/Callback/index.tsx:55
+msgid "Sign-in failed"
+msgstr "Falha ao entrar"
+
+#: src/modules/auth/pages/public/Auth/Callback/index.tsx:44
+msgid "Sign-in failed."
+msgstr "Falha ao entrar."
+
+#: src/modules/auth/pages/public/SignOut/index.tsx:16
+msgid "Signing out"
+msgstr "Saindo"
+
+#: src/modules/auth/components/Unavailable/index.tsx:11
+msgid "Something went wrong"
+msgstr "Algo deu errado"
+
+#: src/modules/auth/utils/error-messages.ts:9
+msgid "That username is taken. Try another one."
+msgstr "Esse nome de usuário já está em uso. Tente outro."
+
+#: src/modules/auth/utils/error-messages.ts:8
+msgid "This email is already registered."
+msgstr "Este e-mail já está cadastrado."
+
+#: src/modules/auth/pages/guest/ResetPassword/index.tsx:52
+msgid "This link no longer works"
+msgstr "Este link não funciona mais"
+
+#: src/modules/auth/pages/public/Auth/Callback/index.tsx:33
+msgid "This sign-in was not started in this tab."
+msgstr "Este acesso não foi iniciado nesta aba."
+
+#: src/modules/auth/utils/error-messages.ts:10
+msgid "Too many attempts. Wait a minute and try again."
+msgstr "Muitas tentativas. Espere um minuto e tente de novo."
+
+#: src/modules/auth/components/Unavailable/index.tsx:15
+msgid "Try again"
+msgstr "Tentar de novo"
+
+#: src/modules/auth/components/SignUpForm/index.tsx:60
+msgid "Username"
+msgstr "Nome de usuário"
+
+#: src/modules/auth/components/Unavailable/index.tsx:12
+msgid "We couldn't load this page. Try again in a moment."
+msgstr "Não conseguimos carregar esta página. Tente de novo em um instante."
+
+#: src/modules/auth/components/SignInPassword/index.tsx:58
+msgid "We sent a link to <0>{sentTo}</0> to choose a new password."
+msgstr "Enviamos um link para <0>{sentTo}</0> para você escolher uma nova senha."
+
+#: src/modules/auth/pages/guest/ForgotPassword/index.tsx:57
+msgid "We will email you a link to choose a new one."
+msgstr "Vamos enviar por e-mail um link para você escolher uma nova."
+
+#: src/modules/auth/utils/error-messages.ts:7
+msgid "Wrong email or password."
+msgstr "E-mail ou senha incorretos."
+
+#: src/modules/auth/components/SignUpForm/index.tsx:59
+msgid "Your name"
+msgstr "Seu nome"
