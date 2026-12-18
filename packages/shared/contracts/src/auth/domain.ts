@@ -10,3 +10,11 @@ export interface AuthSession{
 export interface EmailAvailability{
     exists: boolean;
 }
+
+export interface UsernameAvailability{
+    exists: boolean;
+}
+
+export interface ClientRegion{
+    country: string | null;
+}

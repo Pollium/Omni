@@ -18,6 +18,7 @@
     "dotenv": "^17.4.2",
     "fastify": "^5.12.5",
     "file-type": "^22.0.1",
+    "geoip-country": "^5.0.202612161017",
     "nodemailer": "^9.0.3",
     "pg": "^8.22.0",
     "reflect-metadata": "^0.2.2",
@@ -25,6 +26,7 @@
     "typia": "^12.1.1"
   },
   "devDependencies": {
+    "@types/geoip-country": "^5.0.0",
     "@types/node": "^26.1.1",
     "@types/nodemailer": "^8.0.1",
     "@types/pg": "^8.20.0",

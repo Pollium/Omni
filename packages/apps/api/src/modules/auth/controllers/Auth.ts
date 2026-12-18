@@ -1,8 +1,9 @@
 import AuthService from '../services/session/Auth';
 import PasswordResetService from '../services/session/PasswordReset';
+import RegionService from '../services/region/Region';
 import BaseController from '@readable/controllers/BaseController';
 import { Controller } from '@readable/decorators/controllers/Controller';
-import { Body, Query } from '@readable/decorators/controllers/RequestParams';
+import { Body, ClientIp, Query } from '@readable/decorators/controllers/RequestParams';
 import { Route } from '@readable/decorators/controllers/Route';
 import { Status } from '@readable/decorators/controllers/Status';
 import { RateLimit } from '@readable/decorators/middleware/RateLimit';
@@ -13,6 +14,7 @@ import { authRoutes } from '@omni/contracts/auth/routes';
 export default class AuthController extends BaseController{
     #service = new AuthService();
     #passwordReset = new PasswordResetService();
+    #region = new RegionService();
 
     @Route(authRoutes.signIn)
     @RateLimit({ max: 5, window: '1m' })
@@ -31,6 +33,18 @@ export default class AuthController extends BaseController{
     @RateLimit({ max: 30, window: '1m' })
     checkEmail(@Query('email') email: string | undefined){
         return this.#service.checkEmail(email);
+    }
+
+    @Route(authRoutes.checkUsername)
+    @RateLimit({ max: 60, window: '1m' })
+    checkUsername(@Query('username') username: string | undefined){
+        return this.#service.checkUsername(username);
+    }
+
+    @Route(authRoutes.region)
+    @RateLimit({ max: 30, window: '1m' })
+    region(@ClientIp() ip: string){
+        return this.#region.locate(ip);
     }
 
     @Route(authRoutes.forgotPassword)

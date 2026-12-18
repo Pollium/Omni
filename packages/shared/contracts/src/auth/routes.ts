@@ -1,9 +1,11 @@
 import { get, post } from '../shared/routing';
-import { AuthSession, EmailAvailability } from './domain';
+import { AuthSession, ClientRegion, EmailAvailability, UsernameAvailability } from './domain';
 import { SignInInput, SignUpInput, ForgotPasswordInput, ResetPasswordInput, ExchangeCodeInput, HandoffInput } from './http';
 
 export const authRoutes = {
     checkEmail: get<EmailAvailability>('/auth/email-availability'),
+    checkUsername: get<UsernameAvailability>('/auth/username-availability'),
+    region: get<ClientRegion>('/auth/region'),
     signIn: post<SignInInput, AuthSession>('/auth/sign-in'),
     signUp: post<SignUpInput, AuthSession>('/auth/sign-up'),
     forgotPassword: post<ForgotPasswordInput>('/auth/forgot-password'),
