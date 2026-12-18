@@ -181,6 +181,25 @@ describe('AuthController', () => {
         expectError(await request(ctx.app, authRoutes.checkEmail), 400, 'Request::ValidationFailed');
     });
 
+    it('tells whether a username is already taken', async () => {
+        const user = await userSeed.user();
+
+        const taken = await request(ctx.app, authRoutes.checkUsername, { query: { username: user.username } });
+        const free = await request(ctx.app, authRoutes.checkUsername, { query: { username: 'nobody-has-this' } });
+
+        expect(taken.data()).toEqual({ exists: true });
+        expect(free.data()).toEqual({ exists: false });
+        expectError(await request(ctx.app, authRoutes.checkUsername), 400, 'Request::ValidationFailed');
+    });
+
+    it('locates the country of the address the proxy forwards, and none for a local one', async () => {
+        const forwarded = await request(ctx.app, authRoutes.region, { headers: { 'x-forwarded-for': '8.8.8.8' } });
+        const local = await request(ctx.app, authRoutes.region);
+
+        expect(forwarded.data()).toEqual({ country: 'US' });
+        expect(local.data()).toEqual({ country: null });
+    });
+
     it('signs out every session issued before a password reset, signs the user back in and counts the email as proven', async () => {
         const user = await userSeed.passwordUser();
         const stolen = issuedEarlier(user.id);

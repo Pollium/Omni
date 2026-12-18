@@ -18,6 +18,9 @@ export const Param = (name: string): ParameterDecorator =>
 export const Query = (name: string): ParameterDecorator =>
     createParamDecorator((req) => (req.query as Record<string, string>)[name]);
 
+export const ClientIp = (): ParameterDecorator =>
+    createParamDecorator((req) => req.ip);
+
 export const IdQuery = (name: string): ParameterDecorator =>
     createParamDecorator((req) => parseId((req.query as Record<string, string>)[name]));
 

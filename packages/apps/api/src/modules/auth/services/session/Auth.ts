@@ -4,7 +4,7 @@ import SessionService from './Session';
 import PasswordService from '@readable/auth/PasswordService';
 import ValidationError from '@readable/errors/Validation';
 import { isUniqueViolation } from '@readable/utils/models/is-unique-violation';
-import { EmailAvailability } from '@omni/contracts/auth/domain';
+import { EmailAvailability, UsernameAvailability } from '@omni/contracts/auth/domain';
 import { SignInInput, SignUpInput } from '@omni/contracts/auth/http';
 import { Session } from '../../contracts/domain/auth';
 import { AuthError } from '../../contracts/domain/errors';
@@ -38,6 +38,12 @@ export default class AuthService{
         if(!email) throw new ValidationError({ email: 'Required' });
 
         return { exists: await User.existsBy({ email }) };
+    }
+
+    async checkUsername(username: string | undefined): Promise<UsernameAvailability>{
+        if(!username) throw new ValidationError({ username: 'Required' });
+
+        return { exists: await User.existsBy({ username }) };
     }
 
     async #insertUser(query: SignUpInput, passwordHash: string): Promise<User>{
