@@ -120,8 +120,7 @@ export const useForm = <T extends object>({
         if(!isOnField) setSubmitError(message);
     };
 
-    const handleSubmit = (event: FormEvent) => {
-        event.preventDefault();
+    const submit = () => {
         if(submittingRef.current) return;
 
         const current = valuesRef.current;
@@ -133,7 +132,7 @@ export const useForm = <T extends object>({
         setSubmitError(null);
         commitSubmitting(true);
 
-        const submit = async () => {
+        const run = async () => {
             try{
                 await onSubmit(current);
                 commitSubmitting(false);
@@ -143,7 +142,12 @@ export const useForm = <T extends object>({
             }
         };
 
-        void submit();
+        void run();
+    };
+
+    const handleSubmit = (event: FormEvent) => {
+        event.preventDefault();
+        submit();
     };
 
     const field = <K extends keyof T>(name: K): FieldBinding<T[K]> => {
@@ -163,6 +167,7 @@ export const useForm = <T extends object>({
         submitting,
         submitError,
         field,
-        handleSubmit
+        handleSubmit,
+        submit
     };
 };
