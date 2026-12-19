@@ -26,6 +26,7 @@ export interface FormApi<T>{
     submitError: string | null;
     field: <K extends keyof T>(name: K) => FieldBinding<T[K]>;
     handleSubmit: (event: FormEvent) => void;
+    submit: () => void;
 }
 
 export type ErrorMap = Partial<Record<string, string>>;

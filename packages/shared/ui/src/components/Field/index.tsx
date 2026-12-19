@@ -47,7 +47,7 @@ const Field = <T extends object>({
                     {labelAside}
                 </div>
             )}
-            <Input placeholder={placeholder} autoComplete={autoComplete} />
+            <Input className='max-sm:min-h-[3.375rem]' placeholder={placeholder} autoComplete={autoComplete} />
             <FieldError>{binding.errorMessage}</FieldError>
         </TextField>
     );

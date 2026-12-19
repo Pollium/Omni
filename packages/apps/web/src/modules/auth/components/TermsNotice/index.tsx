@@ -11,7 +11,7 @@ const TermsNotice = ({ instance }: TermsNoticeProps) => {
     if(termsUrl === '' || privacyUrl === '') return null;
 
     return (
-        <p className='mt-7 text-center text-xs text-muted'>
+        <p className='mt-7 text-center text-xs text-muted max-sm:mt-0 max-sm:px-4'>
             <Trans>
                 By using {name}, you agree to our{' '}
                 <Link href={termsUrl} target='_blank' className='text-foreground'>Terms of Service</Link>

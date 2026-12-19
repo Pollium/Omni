@@ -1,5 +1,6 @@
 import typia from 'typia';
 import AuthShell from '@omni/ui/components/AuthShell';
+import AuthActions, { authActionClassName } from '@omni/ui/components/AuthActions';
 import Field from '@omni/ui/components/Field';
 import Form from '@omni/ui/components/Form';
 import AuthHeading from '@/modules/auth/components/AuthHeading';
@@ -52,9 +53,11 @@ const ResetPassword = () => {
                 <AuthHeading title={t`This link no longer works`}>
                     <Trans>Reset links expire and work only once.</Trans>
                 </AuthHeading>
-                <Button fullWidth onPress={() => void navigate(authHref('/forgot-password', flow))}>
-                    <Trans>Request a new link</Trans>
-                </Button>
+                <AuthActions>
+                    <Button fullWidth className={authActionClassName} onPress={() => void navigate(authHref('/forgot-password', flow))}>
+                        <Trans>Request a new link</Trans>
+                    </Button>
+                </AuthActions>
             </AuthShell>
         );
     }
@@ -65,7 +68,7 @@ const ResetPassword = () => {
                 <Trans>Eight characters or more. Saving it signs you out on your other devices.</Trans>
             </AuthHeading>
 
-            <Form form={form} className='flex flex-col'>
+            <Form form={form} className='flex flex-col max-sm:flex-1'>
                 <Field
                     form={form}
                     name='newPassword'
@@ -75,12 +78,14 @@ const ResetPassword = () => {
                     autoComplete='new-password'
                 />
 
-                <Button type='submit' fullWidth className='mt-4' isPending={form.submitting}>
-                    <Trans>Save and sign in</Trans>
-                </Button>
+                <AuthActions>
+                    <Button type='submit' fullWidth className={`mt-4 ${authActionClassName}`} isPending={form.submitting}>
+                        <Trans>Save and sign in</Trans>
+                    </Button>
+                </AuthActions>
             </Form>
 
-            <p className='mt-7 text-center text-xs text-muted'>
+            <p className='mt-7 text-center text-xs text-muted max-sm:hidden'>
                 <Trans>
                     Remembered your password?{' '}
                     <RouterLink to={authHref('/sign-in', flow)} className='text-foreground'>Sign in</RouterLink>

@@ -34,6 +34,7 @@ const OAuthButtons = ({ providers, labels, or, onContinue }: OAuthButtonsProps) 
                             fullWidth
                             variant={index === 0 ? undefined : 'secondary'}
                             onPress={() => onContinue(provider)}
+                            className='max-sm:h-[3.375rem] max-sm:rounded-full max-sm:text-base max-sm:font-semibold'
                         >
                             <Icon className='size-4' />
                             {labels[provider]}

@@ -1,5 +1,6 @@
 import typia from 'typia';
 import AuthShell from '@omni/ui/components/AuthShell';
+import AuthActions, { authActionClassName } from '@omni/ui/components/AuthActions';
 import Field from '@omni/ui/components/Field';
 import Form from '@omni/ui/components/Form';
 import AuthHeading from '@/modules/auth/components/AuthHeading';
@@ -54,7 +55,7 @@ const SignUpForm = ({ flow, email }: SignUpFormProps) => {
                 </Trans>
             </AuthHeading>
 
-            <Form form={form} className='flex flex-col gap-4'>
+            <Form form={form} className='flex flex-col gap-4 max-sm:flex-1'>
                 <Field form={form} name='email' label={t`Email`} type='email' placeholder={t`Email`} autoComplete='email' />
                 <Field form={form} name='fullName' label={t`Name`} placeholder={t`Your name`} autoComplete='name' />
                 <Field form={form} name='username' label={t`Username`} placeholder={t`A handle others can find you by`} autoComplete='username' />
@@ -67,12 +68,21 @@ const SignUpForm = ({ flow, email }: SignUpFormProps) => {
                     autoComplete='new-password'
                 />
 
-                <Button type='submit' fullWidth isPending={form.submitting}>
-                    <Trans>Create account</Trans>
-                </Button>
+                <div className='hidden max-sm:block max-sm:flex-1' />
+
+                <AuthActions>
+                    <Button type='submit' fullWidth className={authActionClassName} isPending={form.submitting}>
+                        <Trans>Create account</Trans>
+                    </Button>
+                    <div className='sm:hidden'>
+                        <TermsNotice instance={flow.instance} />
+                    </div>
+                </AuthActions>
             </Form>
 
-            <TermsNotice instance={flow.instance} />
+            <div className='max-sm:hidden'>
+                <TermsNotice instance={flow.instance} />
+            </div>
         </AuthShell>
     );
 };
