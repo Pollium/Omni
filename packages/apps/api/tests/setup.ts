@@ -28,6 +28,7 @@ Object.assign(process.env, {
     REDIS_PORT: '6395',
     LOG_LEVEL: 'silent',
     LOG_PRETTY: 'false',
+    LOGO_URL: 'https://example.test/logo.svg',
     TERMS_URL: 'https://example.test/terms',
     PRIVACY_URL: 'https://example.test/privacy',
     WEBHOOK_URL: '',

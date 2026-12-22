@@ -4,7 +4,7 @@
 Pages are discovered from `src/modules/*/pages/{guest,public}/**/index.tsx`. Shared plumbing is in
 `@omni/ui` (`packages/shared/ui`).
 
-- Before the first page renders, the app loads `GET /instance` (name, apps, OAuth providers, terms and
+- Before the first page renders, the app loads `GET /instance` (name, logo, apps, OAuth providers, terms and
   privacy URLs); every page reads it, nothing is branded at build time.
 - The api is `VITE_API_URL`, or `${origin}/api` when empty. In dev, Vite proxies `/api` to :3001 (prefix
   stripped) and `/auth/oauth/<provider>/callback` unchanged; `deploy/nginx.conf` does the same in the
