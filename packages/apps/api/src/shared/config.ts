@@ -20,10 +20,13 @@ const webhookUrls = (optionalEnv('WEBHOOK_URL') ?? '')
     .map((url) => url.trim())
     .filter((url) => url !== '');
 if(!webhookUrls.every(isHttpUrl)) throw ConfigError.InvalidEnv('WEBHOOK_URL');
+const logoUrl = optionalEnv('LOGO_URL') ?? '';
+if(logoUrl !== '' && !isHttpUrl(logoUrl)) throw ConfigError.InvalidEnv('LOGO_URL');
 
 export const config = {
     ...service,
     name,
+    logoUrl,
     webUrl,
     apiUrl: requiredEnv('API_URL'),
     apps,

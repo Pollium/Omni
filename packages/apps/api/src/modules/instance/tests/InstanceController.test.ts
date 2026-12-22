@@ -13,6 +13,7 @@ describe('InstanceController', () => {
         expect(res.status).toBe(200);
         expect(res.data()).toEqual({
             name: 'Omni',
+            logoUrl: 'https://example.test/logo.svg',
             apps: [
                 {
                     id: 'web',

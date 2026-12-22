@@ -6,6 +6,7 @@ One Omni deployment per product. The product has one backend and any number of f
 
 ```
 NAME=Acme                                   # shown on the sign-in pages and in every mail
+LOGO_URL=https://acme.com/logo.svg          # optional: replaces the name above the phone sign-in
 WEB_URL=https://id.acme.com                 # Omni's web
 API_URL=https://api.id.acme.com             # Omni's api (avatars are served from here)
 APPS=[{"id":"web","url":"https://app.acme.com"},{"id":"admin","url":"https://admin.acme.com"}]

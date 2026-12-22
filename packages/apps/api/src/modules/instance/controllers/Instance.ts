@@ -12,6 +12,7 @@ export default class InstanceController extends BaseController{
     get(): Instance{
         return {
             name: config.name,
+            logoUrl: config.logoUrl,
             apps: [...config.apps],
             console: config.console.app,
             providers: configuredProviders(),

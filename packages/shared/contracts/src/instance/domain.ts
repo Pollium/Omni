@@ -9,6 +9,7 @@ export interface InstanceApp{
 
 export interface Instance{
     name: string;
+    logoUrl: string;
     apps: InstanceApp[];
     console: InstanceApp;
     providers: OAuthProvider[];

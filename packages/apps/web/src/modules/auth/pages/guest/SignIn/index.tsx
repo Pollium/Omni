@@ -93,6 +93,7 @@ const SignIn = () => {
             <AuthHeading
                 className='hidden max-sm:block'
                 title={step === 'email' ? flow.instance.name : t`Welcome back`}
+                logoUrl={step === 'email' ? flow.instance.logoUrl : undefined}
                 chip={step === 'password' ? form.values.email : undefined}
                 onChipPress={step === 'password' ? () => setStep('email') : undefined}
             />
