@@ -4,6 +4,8 @@ import { AuthenticatedController } from '@pollium/readable/auth/guards';
 import { CurrentUser } from '@pollium/readable/auth/params';
 import { Body, UploadedFile } from '@pollium/readable/http/params';
 import { Controller, Route } from '@pollium/readable/http/Controller';
+import { Middleware } from '@pollium/readable/http/middleware';
+import { MultipartRoute } from '../middlewares/MultipartRoute';
 import { ChangeEmailInput, ChangePasswordInput, ChangePhoneInput, SetActiveOrganizationInput, UpdateProfileInput } from '@omni/contracts/user/http';
 import { userRoutes } from '@omni/contracts/user/routes';
 
@@ -38,6 +40,7 @@ export default class UserController extends AuthenticatedController{
     }
 
     @Route(userRoutes.uploadAvatar)
+    @Middleware(MultipartRoute)
     uploadAvatar(@CurrentUser() userId: string, @UploadedFile() file: UploadedFile){
         return this.#avatar.replace(userId, file.buffer);
     }

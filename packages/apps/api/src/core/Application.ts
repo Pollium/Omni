@@ -14,6 +14,9 @@ const createApp = () => new Application({
     createDataSource: (entities) => createDataSource(config.database, entities),
     mapError: (error) => new RuntimeError(error instanceof Error ? error.message : 'Internal Server Error', 500),
     plugins: async (app) => {
+        app.addHook('onRequest', async (req, reply) => {
+            if(req.is404) return reply.status(404).send({ message: `Route ${req.method}:${req.url} not found`, error: 'Not Found', statusCode: 404 });
+        });
         await app.register(multipart, { limits: { fileSize: config.avatar.maxBytes } });
     },
     afterDatabase: async () => {
