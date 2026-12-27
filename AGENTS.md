@@ -53,8 +53,7 @@ The full protocol, with copyable snippets, is in [.agents/integrating.md](.agent
 ```
 pnpm infra                                    # Postgres :5447, Redis :6395 (compose project omni-dev)
 pnpm dev                                      # infra + api (:3001) + web (https://localhost:5176)
-pnpm --filter @omni/api test                  # Vitest, inside the package
-pnpm typecheck && pnpm lint && pnpm test      # the gates a change must pass
+pnpm typecheck && pnpm lint                   # the gates a change must pass
 pnpm --filter @omni/web build                 # tsc -b && vite build
 pnpm --filter @omni/api set-password <email> <password>
 docker compose up -d --build                  # the self-hosted stack: web on :8090, api on :3001
@@ -63,6 +62,8 @@ docker compose up -d --build                  # the self-hosted stack: web on :8
 `pnpm dev` needs `packages/apps/api/.env`: copy `.env.example` and fill `JWT_SECRET` and `SERVICE_KEY`
 (`openssl rand -hex 32` each). The self-hosted stack reads the root `.env` (`.env.example` beside it).
 
+There are no automated tests, by choice: do not add them or test tooling. Verify a change by running it.
+
 This file is a router, not a manual. Read the file that matches your task before writing code.
 
 | If you are going to… | Read |
@@ -70,7 +71,6 @@ This file is a router, not a manual. Read the file that matches your task before
 | Connect a product to Omni (sessions, directory, webhooks, the membership hook, types) | [.agents/integrating.md](.agents/integrating.md) |
 | Work in the api — modules, config, mail, webhooks | [.agents/api.md](.agents/api.md) |
 | Work in the web | [.agents/web.md](.agents/web.md) |
-| Write or run tests | [.agents/testing.md](.agents/testing.md) |
 | Know the quality bar — what not to write, comments included | [.agents/anti-slop.md](.agents/anti-slop.md) |
 
 ## Deploying
@@ -84,7 +84,6 @@ This file is a router, not a manual. Read the file that matches your task before
 
 ## Things that will otherwise burn an hour
 
-- **Vitest runs inside the package.** `cd packages/apps/api && npx vitest run`.
 - **Never `tsc -b` in the api.** It sets no `outDir`; typecheck with `tsc --noEmit`. `tsc -b` is correct
   in `packages/apps/web` (its `build` script).
 - **After editing contracts**, clear the api's typia cache

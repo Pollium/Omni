@@ -96,7 +96,8 @@ The whole protocol, with copyable snippets, is in [.agents/integrating.md](.agen
 pnpm install
 cp packages/apps/api/.env.example packages/apps/api/.env   # fill JWT_SECRET and SERVICE_KEY
 pnpm dev                                                   # Postgres, Redis, api :3001, web https://localhost:5176
-pnpm typecheck && pnpm lint && pnpm test
+pnpm typecheck && pnpm lint
 ```
 
-[AGENTS.md](AGENTS.md) maps the code and links the guides for the api, the web and the tests.
+There are no automated tests; verify a change by running it. [AGENTS.md](AGENTS.md) maps the code and links
+the guides for the api and the web.
