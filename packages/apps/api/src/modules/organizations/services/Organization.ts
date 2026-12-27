@@ -4,7 +4,7 @@ import MembershipService from './Membership';
 import Team from '@/modules/teams/models/Team';
 import User from '@/modules/user/models/User';
 import Webhooks from '@/modules/webhooks/services/Webhooks';
-import { findOrThrow } from '@readable/utils/models/find-or-throw';
+import { findOrThrow } from '@pollium/readable/database/queries';
 import { CreateOrganizationInput, UpdateOrganizationInput } from '@omni/contracts/organization/http';
 import { OrganizationError } from '../contracts/domain/errors';
 import { OrganizationWithRole } from '../contracts/domain/organization';

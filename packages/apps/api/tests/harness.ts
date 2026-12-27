@@ -1,11 +1,11 @@
 import createApp from '@/core/Application';
-import BaseQueue from '@readable/queues/BaseQueue';
+import BaseQueue from '@pollium/readable/queues/BaseQueue';
 import DeliveryQueue from '@/modules/webhooks/queues/Delivery';
 import MailQueue from '@/modules/mail/queues/Mail';
 import { ensureDefaultOrganization } from '@/modules/organizations/services/DefaultOrganization';
-import { useApp as useSharedApp, TestApp } from '@readable/testing/harness';
-import { rateLimitStore } from '@readable/testing/rate-limit';
-import { authHeader } from '@readable/testing/request';
+import { useApp as useSharedApp, TestApp } from '@pollium/readable/testing/harness';
+import { rateLimitStore } from '@pollium/readable/testing/rate-limit';
+import { authHeader } from '@pollium/readable/testing/request';
 import { MailMessage } from '@/modules/mail/contracts/mail';
 import { WebhookDelivery, WebhookEvents, WebhookType } from '@omni/contracts/webhooks/domain';
 import { config } from '@/shared/config';

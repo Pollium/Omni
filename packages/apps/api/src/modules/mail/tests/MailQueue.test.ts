@@ -1,6 +1,6 @@
 import Layout from '../services/Layout';
 import MailQueue from '../queues/Mail';
-import { logger } from '@readable/utils/Logger';
+import { logger } from '@pollium/readable/app/logger';
 import { MailMessage } from '../contracts/mail';
 import { config } from '@/shared/config';
 import { createTransport } from 'nodemailer';

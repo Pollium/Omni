@@ -1,5 +1,5 @@
 import User from '@/modules/user/models/User';
-import { createOrgContext } from '@readable/http/org-context';
+import { createOrgContext } from '@pollium/readable/http/org-context';
 import { defaultOrganizationId } from './DefaultOrganization';
 import { config } from '@/shared/config';
 

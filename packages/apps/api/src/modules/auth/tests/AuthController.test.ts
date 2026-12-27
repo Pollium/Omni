@@ -3,8 +3,7 @@ import OrganizationMembership from '@/modules/organizations/models/OrganizationM
 import PasswordResetToken from '../models/PasswordResetToken';
 import User from '@/modules/user/models/User';
 import DeliveryQueue from '@/modules/webhooks/queues/Delivery';
-import JWTService from '@readable/auth/JWTService';
-import { sessionCutoffs } from '@readable/auth/verifiedSession';
+import { JWTService, sessionCutoffs } from '@pollium/readable/auth/sessions';
 import { authRoutes } from '@omni/contracts/auth/routes';
 import { userRoutes } from '@omni/contracts/user/routes';
 import { teamRoutes } from '@omni/contracts/team/routes';

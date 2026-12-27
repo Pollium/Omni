@@ -12,7 +12,8 @@
   "dependencies": {
     "@fastify/multipart": "^10.1.0",
     "@omni/contracts": "workspace:*",
-    "@omni/readable": "workspace:*",
+    "@pollium/readable": "^0.5.3",
+    "@pollium/readable-contracts": "^0.5.3",
     "arctic": "^3.7.0",
     "bullmq": "^5.80.6",
     "dotenv": "^17.4.2",

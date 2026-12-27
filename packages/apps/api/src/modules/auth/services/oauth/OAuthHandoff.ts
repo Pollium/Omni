@@ -1,5 +1,5 @@
-import { answersChallenge } from '@readable/auth/pkce';
-import { redis } from '@readable/redis/RedisClient';
+import { answersChallenge } from '@pollium/readable/auth/credentials';
+import { redis } from '@pollium/readable/app/redis';
 import { HandoffRecord, Session } from '../../contracts/domain/auth';
 import { OAuthError } from '../../contracts/domain/errors';
 import { config } from '@/shared/config';

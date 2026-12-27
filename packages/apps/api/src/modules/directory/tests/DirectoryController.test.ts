@@ -1,8 +1,8 @@
 import OAuthAccount from '@/modules/auth/models/OAuthAccount';
 import OrganizationMembership from '@/modules/organizations/models/OrganizationMembership';
 import User from '@/modules/user/models/User';
-import { sessionCutoffs } from '@readable/auth/verifiedSession';
-import { tableRef } from '@readable/utils/models/table-ref';
+import { sessionCutoffs } from '@pollium/readable/auth/sessions';
+import { tableRef } from '@pollium/readable/database/queries';
 import { directoryRoutes } from '@omni/contracts/directory/routes';
 import { OrganizationRole } from '@omni/contracts/organization/domain';
 import { OAuthProviderName } from '@/modules/auth/contracts/domain/oauth';

@@ -1,6 +1,6 @@
 import OrganizationMembership from '../models/OrganizationMembership';
-import { ParamGuardRoute } from '@readable/auth/ParamGuardRoute';
-import { findOrThrow } from '@readable/utils/models/find-or-throw';
+import { ParamGuardRoute } from '@pollium/readable/auth/guards';
+import { findOrThrow } from '@pollium/readable/database/queries';
 import { OrganizationRole } from '@omni/contracts/organization/domain';
 import { OrganizationError } from '../contracts/domain/errors';
 

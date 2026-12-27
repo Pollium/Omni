@@ -1,9 +1,7 @@
 import OAuthService from '../services/oauth/OAuth';
-import BaseController from '@readable/controllers/BaseController';
-import RedirectResponse from '@readable/controllers/responses/Redirect';
-import { Controller } from '@readable/decorators/controllers/Controller';
-import { Param, Query, Body } from '@readable/decorators/controllers/RequestParams';
-import { Route } from '@readable/decorators/controllers/Route';
+import BaseController, { Controller, Route } from '@pollium/readable/http/Controller';
+import { RedirectResponse } from '@pollium/readable/http/responses';
+import { Param, Query, Body } from '@pollium/readable/http/params';
 import { ExchangeCodeInput } from '@omni/contracts/auth/http';
 import { authRoutes } from '@omni/contracts/auth/routes';
 

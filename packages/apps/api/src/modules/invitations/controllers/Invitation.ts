@@ -1,12 +1,9 @@
 import InvitationService from '../services/Invitation';
-import BaseController from '@readable/controllers/BaseController';
-import { AuthenticatedRoute } from '@readable/auth/AuthenticatedRoute';
-import { CurrentUser } from '@readable/auth/CurrentUser';
-import { Controller } from '@readable/decorators/controllers/Controller';
-import { Body, IdParam, IdQuery, Param } from '@readable/decorators/controllers/RequestParams';
-import { Route } from '@readable/decorators/controllers/Route';
-import { Status } from '@readable/decorators/controllers/Status';
-import { Middleware } from '@readable/decorators/middleware/Middleware';
+import BaseController, { Controller, Route, Status } from '@pollium/readable/http/Controller';
+import { AuthenticatedRoute } from '@pollium/readable/auth/guards';
+import { CurrentUser } from '@pollium/readable/auth/params';
+import { Body, IdParam, IdQuery, Param } from '@pollium/readable/http/params';
+import { Middleware } from '@pollium/readable/http/middleware';
 import { CreateInvitationInput } from '@omni/contracts/invitation/http';
 import { invitationRoutes } from '@omni/contracts/invitation/routes';
 

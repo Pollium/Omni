@@ -1,6 +1,6 @@
 import UserDirectory from '@/modules/user/services/UserDirectory';
 import TeamMembership from '../models/TeamMembership';
-import { findOrThrow } from '@readable/utils/models/find-or-throw';
+import { findOrThrow } from '@pollium/readable/database/queries';
 import { TeamRole, TeamMember } from '@omni/contracts/team/domain';
 import { UpdateTeamMemberRoleInput } from '@omni/contracts/team/http';
 import { TeamError } from '../contracts/domain/errors';

@@ -1,5 +1,5 @@
 import TeamMembershipService from '../services/TeamMembership';
-import { ParamGuardRoute } from '@readable/auth/ParamGuardRoute';
+import { ParamGuardRoute } from '@pollium/readable/auth/guards';
 
 export const assertTeamAdmin = (teamId: string, userId: string) =>
     new TeamMembershipService().assertAdmin(teamId, userId);

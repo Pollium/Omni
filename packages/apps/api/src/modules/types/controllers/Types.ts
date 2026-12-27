@@ -1,9 +1,7 @@
 import TypesService from '../services/Types';
-import BaseController from '@readable/controllers/BaseController';
-import { Controller } from '@readable/decorators/controllers/Controller';
-import { Route } from '@readable/decorators/controllers/Route';
-import { Middleware } from '@readable/decorators/middleware/Middleware';
-import { ServiceKeyRoute } from '@readable/http/ServiceKeyRoute';
+import BaseController, { Controller, Route } from '@pollium/readable/http/Controller';
+import { Middleware } from '@pollium/readable/http/middleware';
+import { ServiceKeyRoute } from '@pollium/readable/http/call';
 import { typeRoutes } from '@omni/contracts/types/routes';
 import { config } from '@/shared/config';
 

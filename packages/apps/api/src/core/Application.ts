@@ -1,7 +1,8 @@
 import multipart from '@fastify/multipart';
-import Application from '@readable/http/Application';
-import { createDataSource } from '@readable/http/data-source';
-import { discoverFrom } from '@readable/http/discover';
+import Application from '@pollium/readable/app/Application';
+import { createDataSource } from '@pollium/readable/database/data-source';
+import { discoverFrom } from '@pollium/readable/app/discovery';
+import { RuntimeError } from '@pollium/readable/app/errors';
 import { ensureDefaultOrganization } from '@/modules/organizations/services/DefaultOrganization';
 import { config } from '@/shared/config';
 
@@ -9,8 +10,9 @@ const createApp = () => new Application({
     port: config.port,
     corsOrigins: [...config.corsOrigins],
     log: config.log,
-    discover: () => discoverFrom(import.meta.url),
+    discover: () => discoverFrom(import.meta.url, (url) => import(url)),
     createDataSource: (entities) => createDataSource(config.database, entities),
+    mapError: (error) => new RuntimeError(error instanceof Error ? error.message : 'Internal Server Error', 500),
     plugins: async (app) => {
         await app.register(multipart, { limits: { fileSize: config.avatar.maxBytes } });
     },

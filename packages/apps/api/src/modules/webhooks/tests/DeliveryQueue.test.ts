@@ -1,4 +1,4 @@
-import BaseQueue from '@readable/queues/BaseQueue';
+import BaseQueue from '@pollium/readable/queues/BaseQueue';
 import DeliveryQueue from '../queues/Delivery';
 import Webhooks from '../services/Webhooks';
 import { SIGNATURE_HEADER, WebhookDelivery } from '@omni/contracts/webhooks/domain';

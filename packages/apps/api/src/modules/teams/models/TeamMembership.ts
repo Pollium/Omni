@@ -1,6 +1,5 @@
 import Team from './Team';
-import BaseModel from '@readable/models/BaseModel';
-import { Fk } from '@readable/models/Fk';
+import { BaseModel, Fk } from '@pollium/readable/database/models';
 import { TeamRole } from '@omni/contracts/team/domain';
 import { Entity, Column, Unique } from 'typeorm';
 

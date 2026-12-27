@@ -1,9 +1,8 @@
 import TeamMembershipService from '../services/TeamMembership';
-import AuthenticatedController from '@readable/auth/AuthenticatedController';
-import { Controller } from '@readable/decorators/controllers/Controller';
-import { Body, IdParam } from '@readable/decorators/controllers/RequestParams';
-import { Route } from '@readable/decorators/controllers/Route';
-import { Middleware } from '@readable/decorators/middleware/Middleware';
+import { AuthenticatedController } from '@pollium/readable/auth/guards';
+import { Controller, Route } from '@pollium/readable/http/Controller';
+import { Body, IdParam } from '@pollium/readable/http/params';
+import { Middleware } from '@pollium/readable/http/middleware';
 import { UpdateTeamMemberRoleInput } from '@omni/contracts/team/http';
 import { teamRoutes } from '@omni/contracts/team/routes';
 import { TeamAdminRoute } from '../middlewares/TeamAdminRoute';

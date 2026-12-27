@@ -1,5 +1,4 @@
-import BaseModel from '@readable/models/BaseModel';
-import { Fk } from '@readable/models/Fk';
+import { BaseModel, Fk } from '@pollium/readable/database/models';
 import { OAuthProviderName } from '../contracts/domain/oauth';
 import { Entity, Column, Index, Unique } from 'typeorm';
 

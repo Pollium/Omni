@@ -1,11 +1,9 @@
 import AvatarService from '../services/account/Avatar';
 import UserService from '../services/account/User';
-import AuthenticatedController from '@readable/auth/AuthenticatedController';
-import { CurrentUser } from '@readable/auth/CurrentUser';
-import { UploadedFile as UploadedFilePayload } from '@readable/contracts/upload';
-import { Controller } from '@readable/decorators/controllers/Controller';
-import { Body, UploadedFile } from '@readable/decorators/controllers/RequestParams';
-import { Route } from '@readable/decorators/controllers/Route';
+import { AuthenticatedController } from '@pollium/readable/auth/guards';
+import { CurrentUser } from '@pollium/readable/auth/params';
+import { Body, UploadedFile } from '@pollium/readable/http/params';
+import { Controller, Route } from '@pollium/readable/http/Controller';
 import { ChangeEmailInput, ChangePasswordInput, ChangePhoneInput, SetActiveOrganizationInput, UpdateProfileInput } from '@omni/contracts/user/http';
 import { userRoutes } from '@omni/contracts/user/routes';
 
@@ -40,7 +38,7 @@ export default class UserController extends AuthenticatedController{
     }
 
     @Route(userRoutes.uploadAvatar)
-    uploadAvatar(@CurrentUser() userId: string, @UploadedFile() file: UploadedFilePayload){
+    uploadAvatar(@CurrentUser() userId: string, @UploadedFile() file: UploadedFile){
         return this.#avatar.replace(userId, file.buffer);
     }
 

@@ -3,8 +3,8 @@ import Invitation from '@/modules/invitations/models/Invitation';
 import OrganizationMembership from '@/modules/organizations/models/OrganizationMembership';
 import Team from '@/modules/teams/models/Team';
 import User from '@/modules/user/models/User';
-import BaseQueue from '@readable/queues/BaseQueue';
-import { sessionCutoffs } from '@readable/auth/verifiedSession';
+import DeliveryQueue from '@/modules/webhooks/queues/Delivery';
+import { sessionCutoffs } from '@pollium/readable/auth/sessions';
 import { consoleRoutes } from '@omni/contracts/console/routes';
 import { InvitationStatus } from '@omni/contracts/invitation/domain';
 import { OrganizationRole } from '@omni/contracts/organization/domain';
@@ -265,8 +265,8 @@ describe('ConsoleController', () => {
             failed: [job({ id: 'refused', type: 'user.removed', occurredAt: '2026-11-24T08:00:00.000Z' }, { attemptsMade: 12, failedReason: 'Webhook::Refused 500', finishedOn: Date.parse('2026-11-24T11:00:00.000Z') })],
             delayed: [job({ id: 'again', occurredAt: '2026-11-24T10:00:00.000Z' }, { attemptsMade: 2, failedReason: 'timeout' })]
         };
-        vi.spyOn(BaseQueue.prototype, 'jobs').mockImplementation(async (states) => states.flatMap((state) => queued[state] ?? []));
-        vi.spyOn(BaseQueue.prototype, 'count').mockResolvedValue(1);
+        vi.spyOn(DeliveryQueue.prototype, 'jobs').mockImplementation(async (states) => states.flatMap((state) => queued[state] ?? []));
+        vi.spyOn(DeliveryQueue.prototype, 'count').mockResolvedValue(1);
 
         const res = await request(ctx.app, consoleRoutes.apps, { as: owner.id });
 
@@ -299,8 +299,8 @@ describe('ConsoleController', () => {
                     job({ id: 'before', occurredAt: '2026-11-24T08:00:00.000Z' }, {})
                 ]
             };
-            vi.spyOn(BaseQueue.prototype, 'jobs').mockImplementation(async (states) => states.flatMap((state) => queued[state] ?? []));
-            vi.spyOn(BaseQueue.prototype, 'count').mockResolvedValue(0);
+            vi.spyOn(DeliveryQueue.prototype, 'jobs').mockImplementation(async (states) => states.flatMap((state) => queued[state] ?? []));
+            vi.spyOn(DeliveryQueue.prototype, 'count').mockResolvedValue(0);
 
             const res = await request(ctx.app, consoleRoutes.apps, { as: owner.id });
 

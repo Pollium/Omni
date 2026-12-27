@@ -55,8 +55,8 @@ await client.query(`DROP SCHEMA IF EXISTS "${schema}" CASCADE`);
 await client.query(`CREATE SCHEMA "${schema}"`);
 await client.end();
 
-const { default: BaseQueue } = await import('@readable/queues/BaseQueue');
-const { rateLimitStore } = await import('@readable/testing/rate-limit');
+const { default: BaseQueue } = await import('@pollium/readable/queues/BaseQueue');
+const { rateLimitStore } = await import('@pollium/readable/testing/rate-limit');
 
 vi.spyOn(rateLimitStore, 'incr').mockImplementation((_key, done) => done(null, { current: 1, ttl: 60_000 }));
 vi.spyOn(BaseQueue.prototype, 'add').mockResolvedValue();

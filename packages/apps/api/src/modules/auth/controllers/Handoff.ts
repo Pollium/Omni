@@ -1,12 +1,9 @@
 import OAuthService from '../services/oauth/OAuth';
-import BaseController from '@readable/controllers/BaseController';
-import { AuthenticatedRoute } from '@readable/auth/AuthenticatedRoute';
-import { CurrentUser } from '@readable/auth/CurrentUser';
-import { SessionExpiresAt } from '@readable/auth/SessionExpiresAt';
-import { Controller } from '@readable/decorators/controllers/Controller';
-import { Body } from '@readable/decorators/controllers/RequestParams';
-import { Route } from '@readable/decorators/controllers/Route';
-import { Middleware } from '@readable/decorators/middleware/Middleware';
+import BaseController, { Controller, Route } from '@pollium/readable/http/Controller';
+import { AuthenticatedRoute } from '@pollium/readable/auth/guards';
+import { CurrentUser, SessionExpiresAt } from '@pollium/readable/auth/params';
+import { Body } from '@pollium/readable/http/params';
+import { Middleware } from '@pollium/readable/http/middleware';
 import { HandoffInput } from '@omni/contracts/auth/http';
 import { authRoutes } from '@omni/contracts/auth/routes';
 

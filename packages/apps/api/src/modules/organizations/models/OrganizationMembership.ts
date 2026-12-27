@@ -1,6 +1,5 @@
 import Organization from './Organization';
-import BaseModel from '@readable/models/BaseModel';
-import { Fk } from '@readable/models/Fk';
+import { BaseModel, Fk } from '@pollium/readable/database/models';
 import { OrganizationRole } from '@omni/contracts/organization/domain';
 import { Entity, Column, Unique } from 'typeorm';
 

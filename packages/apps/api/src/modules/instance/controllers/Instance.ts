@@ -1,6 +1,4 @@
-import BaseController from '@readable/controllers/BaseController';
-import { Controller } from '@readable/decorators/controllers/Controller';
-import { Route } from '@readable/decorators/controllers/Route';
+import BaseController, { Controller, Route } from '@pollium/readable/http/Controller';
 import { Instance } from '@omni/contracts/instance/domain';
 import { instanceRoutes } from '@omni/contracts/instance/routes';
 import { configuredProviders } from '@/modules/auth/providers/registry';

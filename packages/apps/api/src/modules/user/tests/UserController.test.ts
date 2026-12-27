@@ -1,8 +1,8 @@
 import Avatar from '../models/Avatar';
 import User from '../models/User';
 import OrganizationMembership from '@/modules/organizations/models/OrganizationMembership';
-import PasswordService from '@readable/auth/PasswordService';
-import { sessionCutoffs } from '@readable/auth/verifiedSession';
+import { PasswordService } from '@pollium/readable/auth/credentials';
+import { sessionCutoffs } from '@pollium/readable/auth/sessions';
 import { User as UserProfile } from '@omni/contracts/user/domain';
 import { userRoutes } from '@omni/contracts/user/routes';
 import { ApiResponse } from '@omni/contracts/shared/http';

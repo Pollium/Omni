@@ -1,8 +1,6 @@
 import AvatarService from '../services/account/Avatar';
-import BaseController from '@readable/controllers/BaseController';
-import { Controller } from '@readable/decorators/controllers/Controller';
-import { IdParam } from '@readable/decorators/controllers/RequestParams';
-import { Route } from '@readable/decorators/controllers/Route';
+import BaseController, { Controller, Route } from '@pollium/readable/http/Controller';
+import { IdParam } from '@pollium/readable/http/params';
 import { userRoutes } from '@omni/contracts/user/routes';
 
 @Controller('')

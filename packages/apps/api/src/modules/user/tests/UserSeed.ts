@@ -1,5 +1,5 @@
 import User from '../models/User';
-import PasswordService from '@readable/auth/PasswordService';
+import { PasswordService } from '@pollium/readable/auth/credentials';
 
 let sequence = 0;
 

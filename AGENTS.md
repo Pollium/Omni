@@ -9,9 +9,12 @@ product it serves; the name, the apps, the providers and the mail come from env.
 |---|---|---|
 | `packages/apps/api` (`@omni/api`) | the only backend: auth, users and roles, organizations, teams, invitations, the service-key directory, the console's `/console/*`, avatars, mail, signed webhooks, `/instance`, `/types` | 3001 |
 | `packages/apps/web` (`@omni/web`) | the sign-in site (React + Vite + HeroUI + lingui es/en): sign-in, sign-up, forgot/reset password, `/continue`, the OAuth return, sign-out; and the console at `/admin` | 5176 (https) |
-| `packages/shared/readable` (`@omni/readable`) | the HTTP framework: `Application`, module discovery, decorators, errors, `BaseModel`, JWT and passwords, session cutoffs, BullMQ queues | — |
 | `packages/shared/contracts` (`@omni/contracts`) | every wire type, route table and error table, one folder per domain; the api serves them at `/types` | — |
 | `packages/shared/ui` (`@omni/ui`) | the web's plumbing and components: `call`, forms, session store, PKCE handoff, AuthShell | — |
+
+The api is built on [`@pollium/readable`](https://www.npmjs.com/package/@pollium/readable): `Application`,
+module discovery, decorators, errors, `BaseModel`, JWT and passwords, session cutoffs and BullMQ queues.
+Its guide ships with it, at `packages/apps/api/node_modules/@pollium/readable/AGENTS.md`.
 
 Modules are auto-discovered from the filesystem by folder convention — there is no registry file to
 edit. Modules talk to each other through services and models; nothing in Omni calls itself over HTTP.

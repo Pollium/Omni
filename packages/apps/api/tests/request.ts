@@ -1,1 +1,1 @@
-export { request, route, expectError } from '@readable/testing/request';
+export { request, route, expectError } from '@pollium/readable/testing/request';
