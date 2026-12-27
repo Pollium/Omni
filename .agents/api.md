@@ -7,7 +7,7 @@
 
 | Module | Owns |
 |---|---|
-| `auth` | sign-in, sign-up, email availability, forgot/reset password, OAuth (`providers/` holds one class per provider on `OAuthProvider`), the PKCE handoff, session revocation |
+| `auth` | sign-in, sign-up, email availability, forgot/reset password, OAuth (`providers/registry.ts` configures one Better Auth social provider each; only the providers are used, not Better Auth's server, sessions or tables), the PKCE handoff, session revocation |
 | `user` | `User` and `Avatar`, profile, email, password, phone, avatar upload, active organization, account deletion, roles, public avatar route |
 | `organizations` | organizations and memberships, the default organization every user joins, the per-user active org cache |
 | `teams` | teams and team memberships, the personal team made at sign-up |

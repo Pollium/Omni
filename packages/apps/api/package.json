@@ -13,7 +13,7 @@
     "@omni/contracts": "workspace:*",
     "@pollium/readable": "^0.5.3",
     "@pollium/readable-contracts": "^0.5.3",
-    "arctic": "^3.7.0",
+    "better-auth": "1.7.32",
     "bullmq": "^5.80.6",
     "dotenv": "^17.4.2",
     "fastify": "^5.12.5",

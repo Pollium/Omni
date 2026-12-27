@@ -29,7 +29,7 @@ export default class OAuthService{
 
         const provider = resolveProvider(providerName);
         const { state, codeVerifier } = await this.#state.issue(provider.name, this.#appOf(app), attribution, handoffChallenge);
-        return { url: provider.getAuthorizationUrl(state, codeVerifier) };
+        return { url: await provider.getAuthorizationUrl(state, codeVerifier) };
     }
 
     async handleCallback(providerName: string, code: string, state: string): Promise<OAuthHandoff>{

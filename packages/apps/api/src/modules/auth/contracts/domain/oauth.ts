@@ -1,7 +1,16 @@
+import { OAuthProvider as SocialClient } from 'better-auth/oauth2';
+
 export enum OAuthProviderName{
     Google = 'google',
     Microsoft = 'microsoft',
     GitHub = 'github'
+}
+
+export interface OAuthProviderSettings{
+    name: OAuthProviderName;
+    client: SocialClient;
+    pkce: boolean;
+    refusesUnverified: boolean;
 }
 
 export interface OAuthProfile{
@@ -38,26 +47,6 @@ export interface OAuthAttribution{
 export interface OAuthHandoff{
     code: string;
     app: string;
-}
-
-export interface OidcIdTokenClaims{
-    sub: string;
-    email?: string;
-    email_verified?: boolean | string;
-    name?: string;
-    picture?: string;
-}
-
-export interface MicrosoftIdTokenClaims extends OidcIdTokenClaims{
-    xms_edov?: boolean | string;
-}
-
-export interface GitHubProfile{
-    id: string;
-    login: string;
-    name: string | null;
-    email: string | null;
-    avatar_url: string;
 }
 
 export interface GitHubEmail{
