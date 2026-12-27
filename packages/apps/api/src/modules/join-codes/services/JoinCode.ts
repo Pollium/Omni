@@ -5,7 +5,7 @@ import Team from '@/modules/teams/models/Team';
 import TeamMembershipService from '@/modules/teams/services/TeamMembership';
 import User from '@/modules/user/models/User';
 import MembershipHook from '@/modules/webhooks/services/MembershipHook';
-import { findOrThrow } from '@readable/utils/models/find-or-throw';
+import { findOrThrow } from '@pollium/readable/database/queries';
 import { AcceptedInvitation } from '@omni/contracts/invitation/domain';
 import { JoinCodePreview } from '@omni/contracts/join-code/domain';
 import { CreateJoinCodeInput } from '@omni/contracts/join-code/http';

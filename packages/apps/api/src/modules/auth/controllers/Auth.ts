@@ -1,12 +1,9 @@
 import AuthService from '../services/session/Auth';
 import PasswordResetService from '../services/session/PasswordReset';
 import RegionService from '../services/region/Region';
-import BaseController from '@readable/controllers/BaseController';
-import { Controller } from '@readable/decorators/controllers/Controller';
-import { Body, ClientIp, Query } from '@readable/decorators/controllers/RequestParams';
-import { Route } from '@readable/decorators/controllers/Route';
-import { Status } from '@readable/decorators/controllers/Status';
-import { RateLimit } from '@readable/decorators/middleware/RateLimit';
+import BaseController, { Controller, Route, Status } from '@pollium/readable/http/Controller';
+import { Body, Ip, Query } from '@pollium/readable/http/params';
+import { RateLimit } from '@pollium/readable/http/middleware';
 import { SignInInput, SignUpInput, ForgotPasswordInput, ResetPasswordInput } from '@omni/contracts/auth/http';
 import { authRoutes } from '@omni/contracts/auth/routes';
 
@@ -43,7 +40,7 @@ export default class AuthController extends BaseController{
 
     @Route(authRoutes.region)
     @RateLimit({ max: 30, window: '1m' })
-    region(@ClientIp() ip: string){
+    region(@Ip() ip: string){
         return this.#region.locate(ip);
     }
 

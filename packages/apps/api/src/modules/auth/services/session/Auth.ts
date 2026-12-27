@@ -1,9 +1,9 @@
 import User from '@/modules/user/models/User';
 import SignupService from '@/modules/user/services/account/Signup';
 import SessionService from './Session';
-import PasswordService from '@readable/auth/PasswordService';
-import ValidationError from '@readable/errors/Validation';
-import { isUniqueViolation } from '@readable/utils/models/is-unique-violation';
+import { PasswordService } from '@pollium/readable/auth/credentials';
+import { ValidationError } from '@pollium/readable/app/errors';
+import { isUniqueViolation } from '@pollium/readable/database/queries';
 import { EmailAvailability, UsernameAvailability } from '@omni/contracts/auth/domain';
 import { SignInInput, SignUpInput } from '@omni/contracts/auth/http';
 import { Session } from '../../contracts/domain/auth';

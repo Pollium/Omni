@@ -52,7 +52,7 @@ Never introduce a second way of doing something the codebase already does one wa
 client, a second date library, a second state pattern, a second error shape. If the existing way is
 genuinely wrong, say so and stop; do not both flag it and quietly add the alternative.
 
-### 3. Zero comments. Not even a "why" one — that reasoning goes in a name, a test, or a commit.
+### 3. Zero comments. Not even a "why" one — that reasoning goes in a name or a commit.
 
 Comments are the most reliable fingerprint of machine-written code, and the most reliable reason a
 human distrusts a file on sight. A reason that is not recoverable from the code is a sign the code
@@ -74,8 +74,8 @@ Also bad — the "why" exception some rule sets carve out, and this one does not
 for(let attempt = 0; attempt < MAX_UPSTREAM_RETRIES; attempt++){ ... }
 ```
 
-Good — no comment at all. `MAX_UPSTREAM_RETRIES` and a test asserting the third attempt gives up
-carry what the comment was trying to.
+Good — no comment at all. `MAX_UPSTREAM_RETRIES` and the commit that added it carry what the comment
+was trying to.
 
 The only comments that earn their place are machine-read, not prose written for a human: schema
 tags a validator consumes (`/** @format email */`), pragmas, and `oxlint-disable` with a stated
@@ -138,11 +138,11 @@ Type-system workarounds are a named slop category, and error-masking constructs 
 rising signal. A suppression converts a compile-time failure into a runtime one, which is the exact
 opposite of the trade you want.
 
-Banned: `any`, `as unknown as T`, `@ts-ignore`, `!` non-null assertion, `oxlint-disable` without a
-stated reason, `// NOLINT`, `#pragma warning(disable)`, casting away `const`, `catch(e: any)`.
+Banned: `any`, `as unknown as T`, `@ts-ignore`, `@ts-expect-error`, `!` non-null assertion,
+`oxlint-disable` without a stated reason, `// NOLINT`, `#pragma warning(disable)`, casting away
+`const`, `catch(e: any)`.
 
-If the types do not fit, the types are wrong or your design is wrong. Fix that. `@ts-expect-error`
-with a one-line reason is acceptable **only** to assert that something must not compile (in a test).
+If the types do not fit, the types are wrong or your design is wrong. Fix that.
 
 ### 7. Failures surface. Never paper over one.
 
@@ -154,32 +154,22 @@ Banned:
 - an empty `catch`, or one that only logs and continues
 - a fallback value that makes a failed operation look successful
 - `setTimeout`/`sleep` to work around an ordering or race problem — fix the ordering
-- swallowing an error to make a test or a screen go green
+- swallowing an error to make a screen go green
 - broad `catch(...)` around a block whose failure modes you have not enumerated
 
 If you cannot handle an error meaningfully at that layer, let it propagate. An error that reaches a
 boundary and gets reported is a working system; one that gets absorbed is a system that lies.
 
-### 8. Never modify a test to make code pass. Never mock away the thing under test.
+### 8. There are no automated tests. Verify a change by running it.
 
-The worst reported real-world case: a middleware change that aborted early and bypassed most
-authorization, shipped green because the authorization tests were mocked out.
+Omni has no test suite, by the owner's decision. Do not add one, or any test tooling. Prove a change
+by running it: start the api, call the route, read the row, open the page. Keep any throwaway script
+outside the repository.
 
-If a test fails, the code is wrong until proven otherwise. Changing an assertion, loosening a
-matcher, adding a mock, or skipping a case to get green is falsification. If a test is genuinely
-wrong, say so explicitly and separately — never inside the change it would unblock.
+### 9. Run the refusals too.
 
-### 9. A test must be able to fail.
-
-The same model writing code and tests turns a bug into the expected value. Assert-nothing and
-tautological tests both score 100% line coverage, which is why coverage cannot detect them.
-
-Every test must state a behaviour that could break. Before finishing one, ask: *if I inverted the
-condition in the code under test, would this fail?* If not, delete or rewrite it.
-
-Banned: asserting only `toBeDefined`, `not null`, `length > 0`; asserting that a mock returned what
-the mock was configured to return; re-implementing the logic in the test and comparing to itself;
-snapshotting output nobody will read.
+A check that only sees the happy path proves nothing about authorization. Try the wrong password, the
+revoked session, the expired link and the account without the role.
 
 ### 10. Keep control flow flat and functions short.
 
@@ -442,28 +432,22 @@ placeholder text, disabled states and text on coloured backgrounds. Check it.
 
 ## Part 4 — Gates
 
-Do not report work as done until these pass. "It compiles" and "the tests are green" are the two
-weakest signals available, because generated code is optimised to produce both.
+Do not report work as done until these pass. "It compiles" is the weakest signal available, because
+generated code is optimised to produce it.
 
 ```
 pnpm install --frozen-lockfile
 pnpm typecheck                       (strict; no new any, no new suppressions)
 pnpm lint                            (oxlint --deny-warnings in every package)
-pnpm test                            (with pnpm infra running)
 pnpm --filter @omni/web build    (tsc -b && vite build)
 ```
 
-- A new test that fails before your change, if you fixed a bug.
+- The changed behaviour, seen running.
 - No new clone: search for the helper you are about to write (rule 1) before you write it.
 - Nothing dead left behind: every export imported somewhere, every file reachable from an entry
   point (`src/server.ts`, `scripts/`, the discovered `controllers/`/`models/`/`queues/`, `main.tsx`,
   the discovered pages), every dependency in a `package.json` used and every used one declared.
 - Any UI you touched, seen in a real browser in light and dark, at desktop and phone width.
-
-**When it matters**
-
-Spot-check test quality by breaking the code under test on purpose — drop the lock, skip the
-session cut, flip the condition — and watch a test fail. A suite that stays green is decorative.
 
 ---
 
@@ -481,14 +465,13 @@ it, and delete:
 6. Every reformatted or reordered line unrelated to the change.
 7. Every leftover: dead branch, unused import, unused parameter, commented-out code, debug log,
    `TODO` you have no intention of doing.
-8. Every test that cannot fail.
 
 Then state, honestly and specifically: what you changed, what you verified and how, what you did
 **not** do, and anything you are unsure about. A reviewer's cost is dominated by uncertainty about
 what you actually checked — the review burden is already the leading structural cost of
 AI-assisted development, and an accurate summary is the only part of it you control.
 
-Never claim something is tested, verified or working when you did not run it.
+Never claim something is verified or working when you did not run it.
 
 ---
 
@@ -550,7 +533,6 @@ Research and reports this is drawn from:
 - [The Road to Enterprise — AI-Generated React Code: 9 Patterns That Fail in Production](https://theroadtoenterprise.com/blog/vibe-coding-vs-production-coding-react)
 - [Convex — Readable TypeScript code: 14 patterns for humans and AI](https://stack.convex.dev/typescript-code-and-readable-ai)
 - [Frontend Masters — AI-Generated UI Is Inaccessible by Default](https://master.dev/blog/ai-generated-ui-is-inaccessible-by-default/)
-- [Autonoma — AI-Generated Tests That Pass But Don't Assert Anything](https://getautonoma.com/blog/ai-generated-tests-pass-but-dont-assert)
 - [The New Stack — Open source maintainers are drowning in AI-generated pull requests](https://thenewstack.io/ai-generated-code-crisis/)
 - [LLMs' Reshaping of People, Processes, Products and Society in Software Development](https://arxiv.org/pdf/2503.05012) — early adopters on over-engineering
 - [Agent Rule Gen — How to write AI coding rules](https://www.agentrulegen.com/guides/how-to-write-ai-coding-rules) — quantified rules, the ~200-line compliance cliff

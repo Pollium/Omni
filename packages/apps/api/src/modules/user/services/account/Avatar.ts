@@ -1,7 +1,7 @@
 import User from '../../models/User';
 import Avatar from '../../models/Avatar';
-import RawResponse from '@readable/controllers/responses/Raw';
-import { findOrThrow } from '@readable/utils/models/find-or-throw';
+import { RawResponse } from '@pollium/readable/http/responses';
+import { findOrThrow } from '@pollium/readable/database/queries';
 import { AvatarError, UserError } from '../../contracts/domain/errors';
 import { config } from '@/shared/config';
 import { fileTypeFromBuffer } from 'file-type';

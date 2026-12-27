@@ -1,4 +1,4 @@
-import { defineErrors } from '@readable/utils/errors/define-errors';
+import { defineErrors } from '@pollium/readable-contracts/errors';
 import { AuthErrors, OAuthErrors } from '@omni/contracts/auth/errors';
 
 export const AuthError = defineErrors(AuthErrors);

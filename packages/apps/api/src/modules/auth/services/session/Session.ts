@@ -1,5 +1,5 @@
 import User from '@/modules/user/models/User';
-import JWTService from '@readable/auth/JWTService';
+import { JWTService } from '@pollium/readable/auth/sessions';
 import { Session } from '../../contracts/domain/auth';
 
 export default class SessionService{

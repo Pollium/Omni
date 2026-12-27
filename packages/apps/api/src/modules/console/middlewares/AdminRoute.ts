@@ -1,7 +1,7 @@
 import User from '@/modules/user/models/User';
-import { AuthError } from '@readable/auth/errors';
-import { principalId } from '@readable/auth/principalId';
-import { MiddlewareFn } from '@readable/decorators/middleware/Middleware';
+import { AuthError } from '@pollium/readable/app/errors';
+import { principalId } from '@pollium/readable/auth/params';
+import { MiddlewareFn } from '@pollium/readable/http/middleware';
 import { ConsoleError } from '../contracts/domain/errors';
 import { config } from '@/shared/config';
 

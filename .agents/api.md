@@ -1,6 +1,6 @@
 # The api
 
-`packages/apps/api` is one Fastify app built by `@readable/http/Application` from the modules in
+`packages/apps/api` is one Fastify app built by `@pollium/readable/app/Application` from the modules in
 `src/modules/*`. `src/shared/config.ts` reads every env var once; nothing else reads `process.env`.
 
 ## Modules

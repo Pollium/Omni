@@ -1,12 +1,10 @@
 import TeamService from '@/modules/teams/services/Team';
 import OrganizationService from '../services/Organization';
-import AuthenticatedController from '@readable/auth/AuthenticatedController';
-import { CurrentUser } from '@readable/auth/CurrentUser';
-import { Controller } from '@readable/decorators/controllers/Controller';
-import { Body, IdParam } from '@readable/decorators/controllers/RequestParams';
-import { Route } from '@readable/decorators/controllers/Route';
-import { Status } from '@readable/decorators/controllers/Status';
-import { Middleware } from '@readable/decorators/middleware/Middleware';
+import { AuthenticatedController } from '@pollium/readable/auth/guards';
+import { CurrentUser } from '@pollium/readable/auth/params';
+import { Controller, Route, Status } from '@pollium/readable/http/Controller';
+import { Body, IdParam } from '@pollium/readable/http/params';
+import { Middleware } from '@pollium/readable/http/middleware';
 import { CreateOrganizationInput, UpdateOrganizationInput } from '@omni/contracts/organization/http';
 import { organizationRoutes } from '@omni/contracts/organization/routes';
 import { OrganizationAdminRoute } from '../middlewares/OrganizationAdminRoute';

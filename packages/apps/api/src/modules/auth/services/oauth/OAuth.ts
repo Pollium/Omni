@@ -4,7 +4,7 @@ import OAuthAccount from '../../models/OAuthAccount';
 import SessionService from '../session/Session';
 import OAuthHandoffService from './OAuthHandoff';
 import OAuthStateService from './OAuthState';
-import { findOrThrow } from '@readable/utils/models/find-or-throw';
+import { findOrThrow } from '@pollium/readable/database/queries';
 import { Session } from '../../contracts/domain/auth';
 import { OAuthError } from '../../contracts/domain/errors';
 import { OAuthAttribution, OAuthHandoff, OAuthProfile, OAuthStartResult } from '../../contracts/domain/oauth';

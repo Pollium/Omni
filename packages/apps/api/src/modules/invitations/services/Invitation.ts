@@ -7,7 +7,7 @@ import User from '@/modules/user/models/User';
 import Invitation from '../models/Invitation';
 import Mail from '@/modules/mail/services/Mail';
 import MembershipHook from '@/modules/webhooks/services/MembershipHook';
-import { findOrThrow } from '@readable/utils/models/find-or-throw';
+import { findOrThrow } from '@pollium/readable/database/queries';
 import { InvitationStatus, AcceptedInvitation, InvitationPreview } from '@omni/contracts/invitation/domain';
 import { CreateInvitationInput } from '@omni/contracts/invitation/http';
 import { OrganizationRole } from '@omni/contracts/organization/domain';

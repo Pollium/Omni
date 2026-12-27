@@ -1,5 +1,5 @@
 import User from '../models/User';
-import { findOrThrow } from '@readable/utils/models/find-or-throw';
+import { findOrThrow } from '@pollium/readable/database/queries';
 import { DirectoryError } from '@/modules/directory/contracts/domain/errors';
 import { UserError } from '../contracts/domain/errors';
 import { config } from '@/shared/config';

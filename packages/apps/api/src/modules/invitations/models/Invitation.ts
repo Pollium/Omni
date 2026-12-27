@@ -1,6 +1,4 @@
-import BaseModel from '@readable/models/BaseModel';
-import { Fk } from '@readable/models/Fk';
-import { Hidden } from '@readable/models/Hidden';
+import { BaseModel, Fk, Hidden } from '@pollium/readable/database/models';
 import { InvitationStatus } from '@omni/contracts/invitation/domain';
 import { TeamRole } from '@omni/contracts/team/domain';
 import { Entity, Column, Index } from 'typeorm';

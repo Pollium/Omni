@@ -4,7 +4,7 @@ import User from '@/modules/user/models/User';
 import UserDirectory from '@/modules/user/services/UserDirectory';
 import OrganizationMembership from '../models/OrganizationMembership';
 import Webhooks from '@/modules/webhooks/services/Webhooks';
-import { findOrThrow } from '@readable/utils/models/find-or-throw';
+import { findOrThrow } from '@pollium/readable/database/queries';
 import { OrganizationRole, OrganizationMember } from '@omni/contracts/organization/domain';
 import { TeamRole } from '@omni/contracts/team/domain';
 import { AddMemberInput, UpdateMemberRoleInput } from '@omni/contracts/organization/http';

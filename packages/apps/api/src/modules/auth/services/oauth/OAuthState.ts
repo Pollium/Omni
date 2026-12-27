@@ -1,4 +1,4 @@
-import { redis } from '@readable/redis/RedisClient';
+import { redis } from '@pollium/readable/app/redis';
 import { OAuthError } from '../../contracts/domain/errors';
 import { OAuthAttribution, OAuthProviderName, OAuthStateIssue, OAuthStateRecord } from '../../contracts/domain/oauth';
 import { config } from '@/shared/config';

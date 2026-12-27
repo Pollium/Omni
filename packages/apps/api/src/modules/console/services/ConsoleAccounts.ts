@@ -4,7 +4,7 @@ import User from '@/modules/user/models/User';
 import RoleService from '@/modules/user/services/Roles';
 import UserService from '@/modules/user/services/account/User';
 import ConsoleUsers from './ConsoleUsers';
-import { findOrThrow } from '@readable/utils/models/find-or-throw';
+import { findOrThrow } from '@pollium/readable/database/queries';
 import { ConsoleUserDetail } from '@omni/contracts/console/domain';
 import { Language } from '@omni/contracts/shared/language';
 import { ConsoleError } from '../contracts/domain/errors';

@@ -1,8 +1,6 @@
 import typia, { tags } from 'typia';
-import { configure } from '@readable/config';
-import { redisFromEnv, serviceConfig } from '@readable/service-config';
-import { optionalEnv, requiredEnv } from '@readable/utils/env';
-import { ConfigError } from '@readable/errors/ConfigError';
+import { configure, redisFromEnv, serviceConfig, optionalEnv, requiredEnv } from '@pollium/readable/app/config';
+import { ConfigError } from '@pollium/readable/app/errors';
 import { InstanceApp } from '@omni/contracts/instance/domain';
 import { fileURLToPath, URL } from 'node:url';
 
@@ -11,7 +9,7 @@ const WHITESPACE = /\s/;
 
 const isHttpUrl = (url: string): boolean => !WHITESPACE.test(url) && HTTP_PROTOCOLS.includes(URL.parse(url)?.protocol ?? '');
 
-const service = serviceConfig();
+const { port, database, log } = serviceConfig('');
 const name = requiredEnv('NAME');
 const webUrl = requiredEnv('WEB_URL');
 const apps = typia.json.assertParse<InstanceApp[] & tags.MinItems<1>>(requiredEnv('APPS'));
@@ -24,7 +22,9 @@ const logoUrl = optionalEnv('LOGO_URL') ?? '';
 if(logoUrl !== '' && !isHttpUrl(logoUrl)) throw ConfigError.InvalidEnv('LOGO_URL');
 
 export const config = {
-    ...service,
+    port,
+    database,
+    log,
     name,
     logoUrl,
     webUrl,
@@ -111,6 +111,8 @@ export const config = {
 } as const;
 
 configure({
+    name: 'omni',
     jwtSecret: config.jwtSecret,
-    redis: config.redis
+    redis: config.redis,
+    storage: null
 });

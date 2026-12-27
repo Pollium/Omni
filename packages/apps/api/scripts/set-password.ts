@@ -2,7 +2,7 @@ import 'reflect-metadata';
 import 'dotenv/config';
 
 import createApp from '@/core/Application';
-import PasswordService from '@readable/auth/PasswordService';
+import { PasswordService } from '@pollium/readable/auth/credentials';
 import User from '@/modules/user/models/User';
 
 const [email, password] = process.argv.slice(2);
