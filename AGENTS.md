@@ -31,6 +31,8 @@ api ──signed POST──▶ MEMBERSHIP_HOOK_URL (may this org take one more m
   sends `session.revoked` with it, so the backend can refuse tokens issued before it.
 - `APPS` is the list of the product's apps (`[{"id":"web","url":"https://app.example.com"}]`). The first
   one is home: unknown `app` ids go there, and invitation links open `<home>/invite/<token>`.
+- Apps that call the api from their own origin, such as a native shell on `capacitor://localhost`,
+  are listed in `CORS_ORIGIN`, separated by commas. The web and every `APPS` url are already allowed.
 - OAuth providers redirect to `${WEB_URL}/auth/oauth/<provider>/callback`; the web's nginx (and the Vite
   dev server) pass that path to the api. Register exactly that URL in each provider's console.
 - Every webhook body is `{ id, type, payload, occurredAt }` with
