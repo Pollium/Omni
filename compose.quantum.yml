@@ -30,6 +30,7 @@ services:
       WEB_URL: '${WEB_URL}'
       API_URL: '${API_URL}'
       APPS: '${APPS}'
+      CORS_ORIGIN: '${CORS_ORIGIN:-}'
       JWT_SECRET: '${JWT_SECRET}'
       SERVICE_KEY: '${SERVICE_KEY}'
       WEBHOOK_URL: '${WEBHOOK_URL:-}'

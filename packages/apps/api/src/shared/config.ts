@@ -15,10 +15,11 @@ const service = serviceConfig();
 const name = requiredEnv('NAME');
 const webUrl = requiredEnv('WEB_URL');
 const apps = typia.json.assertParse<InstanceApp[] & tags.MinItems<1>>(requiredEnv('APPS'));
-const webhookUrls = (optionalEnv('WEBHOOK_URL') ?? '')
+const listFromEnv = (key: string): string[] => (optionalEnv(key) ?? '')
     .split(',')
-    .map((url) => url.trim())
-    .filter((url) => url !== '');
+    .map((entry) => entry.trim())
+    .filter((entry) => entry !== '');
+const webhookUrls = listFromEnv('WEBHOOK_URL');
 if(!webhookUrls.every(isHttpUrl)) throw ConfigError.InvalidEnv('WEBHOOK_URL');
 const logoUrl = optionalEnv('LOGO_URL') ?? '';
 if(logoUrl !== '' && !isHttpUrl(logoUrl)) throw ConfigError.InvalidEnv('LOGO_URL');
@@ -31,7 +32,7 @@ export const config = {
     apiUrl: requiredEnv('API_URL'),
     apps,
     home: apps[0],
-    corsOrigins: [webUrl, ...apps.map((app) => app.url)],
+    corsOrigins: [webUrl, ...apps.map((app) => app.url), ...listFromEnv('CORS_ORIGIN')],
     jwtSecret: requiredEnv('JWT_SECRET'),
     serviceKey: requiredEnv('SERVICE_KEY'),
     serviceKeyHeader: 'x-omni-key',
