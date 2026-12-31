@@ -13,7 +13,7 @@ interface AuthHeadingProps{
 const AuthHeading = ({ title, logoUrl = '', children, chip, onChipPress, className = '' }: AuthHeadingProps) => (
     <header className={`${className} mb-8 text-center max-sm:mb-6`}>
         <h1 className='text-xl font-semibold tracking-tight text-foreground max-sm:text-3xl max-sm:font-bold max-sm:leading-10'>
-            {logoUrl === '' ? title : <img src={logoUrl} alt={title} className='mx-auto size-12' />}
+            {logoUrl === '' ? title : <img src={logoUrl} alt={title} className='mx-auto size-16' />}
         </h1>
         {chip === undefined || onChipPress === undefined ? null : (
             <p className='mt-3'>
